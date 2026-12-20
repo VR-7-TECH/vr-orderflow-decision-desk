@@ -1,5 +1,7 @@
 # VR OrderFlow Decision Desk
 
+[**Try the interactive demo**](https://vr-orderflow-decision-desk.chakraharivenkateshw.chatgpt.site/) · [**Watch the 1 min 49 sec walkthrough**](https://vr-orderflow-decision-desk.chakraharivenkateshw.chatgpt.site/watch/) · [**Read the audit**](evidence/audit.txt)
+
 **Would you approve a $4,600 purchase?** Ironwood Supply is cleared. Its invoice is new. The manager threshold is $7,500.
 
 [Open the casebook](evidence/Decision-Desk.html) after downloading the repository, or [watch the narrated demo](demo/Decision-Desk-Demo.mp4). The HTML works as a local file. GitHub’s code viewer shows the source. All suppliers, requests and rules are fictional. No order or payment is executed.
