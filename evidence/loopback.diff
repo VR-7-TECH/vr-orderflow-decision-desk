@@ -1,0 +1,50 @@
+--- a/meko-meko-v1.20261215.0/src/meko/internal/storeapi/storeapi.go
++++ b/meko-meko-v1.20261215.0/src/meko/internal/storeapi/storeapi.go
+@@ -80,11 +80,11 @@
+ 	if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+ 		return nil, err
+ 	}
+-	ln, err := net.Listen("unix", path)
++	ln, err := net.Listen("tcp4", "127.0.0.1:38771")
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	if err := os.Chmod(path, 0o600); err != nil {
++	if err := os.WriteFile(path, []byte("loopback\n"), 0o600); err != nil {
+ 		ln.Close()
+ 		return nil, err
+ 	}
+--- a/meko-meko-v1.20261215.0/src/meko/internal/contextengine/contextengine.go
++++ b/meko-meko-v1.20261215.0/src/meko/internal/contextengine/contextengine.go
+@@ -216,7 +216,7 @@
+ func NewClient(socket, token string) *Client {
+ 	return &Client{token: token, http: &http.Client{Transport: &http.Transport{
+ 		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
+-			return (&net.Dialer{}).DialContext(ctx, "unix", socket)
++			return (&net.Dialer{}).DialContext(ctx, "tcp4", "127.0.0.1:38772")
+ 		},
+ 	}}}
+ }
+--- a/home/.meko/context_engine/dist/storeclient.js
++++ b/home/.meko/context_engine/dist/storeclient.js
+@@ -23,7 +23,7 @@
+         const payload = body === undefined ? undefined : JSON.stringify(body);
+         return new Promise((resolve, reject) => {
+             const req = http.request({
+-                socketPath: this.socket,
++                host: "127.0.0.1", port: 38771,
+                 method,
+                 path,
+                 headers: {
+--- a/home/.meko/context_engine/dist/server.js
++++ b/home/.meko/context_engine/dist/server.js
+@@ -66,7 +66,8 @@
+     return new Promise((resolve, reject) => {
+         fs.rmSync(socket, { force: true }); // a killed context engine's socket
+         server.once("error", reject);
+-        server.listen(socket, () => {
++        server.listen(38772, "127.0.0.1", () => {
++            fs.writeFileSync(socket, "loopback\n", {mode:0o600, flag:"wx"});
+             fs.chmodSync(socket, 0o600);
+             resolve(server);
+         });

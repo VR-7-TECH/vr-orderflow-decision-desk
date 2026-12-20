@@ -1,0 +1,13 @@
+{
+  "artifact_get": "ee352453208ebca472b1fc20f811703c744fbc6a2de406eedbfbd49db960beab",
+  "artifact_put": "cc306a0b7b29e23e2320447fcade7712e9c2f6fb7694c4654fd701aaa6fa2adb",
+  "context_search": "85f6a7c927ab59e2cdbc20efcd42159cc8d9e8a82dce322258afadf1fcb0e093",
+  "conversation_add_message": "01d1c8c795c839446d0ee00de255924326b79701454728409c232be8acb96342",
+  "conversation_create": "d5a1a86e3e35494d0333b1134bd548be9ce17e9932144fa9e77dbe16ff29a4bf",
+  "conversation_get": "bd300867e38da82450159a1a91198e03e093a7e16672b80e2e95db4b58b0fb2c",
+  "knowledgebase_document_status": "7dfed733388ca5b6522a8436077fd3d2690f47ba8cc651d9a865691cd39343a7",
+  "knowledgebase_search": "5f6076cc05fc7b92d86b92fa29571191bc61346c15ac8305fd8ea40828abb2e6",
+  "knowledgebase_upload_document": "ec79ae0b06d2cc834a96cfab230f2737b5dcd73e23c9fc854fada37098460e49",
+  "memory_add": "9efc91b769c605b4cd9daa100816fe57c98a0cf6c3e7782f1a80516f07d9db96",
+  "memory_search": "146c0746737e566df2e187f86ad8d931fd46d51a09aaaa3e016ca1733f1fd976"
+}

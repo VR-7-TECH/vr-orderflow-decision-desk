@@ -1,0 +1,318 @@
+{
+  "needed": 8,
+  "found": 8,
+  "results": [
+    {
+      "id": "PO-1041",
+      "expected": [
+        "Approved",
+        "Within limit"
+      ],
+      "shared": [
+        "Approved",
+        "Within limit"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Approved",
+        "Within limit"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1042",
+      "expected": [
+        "Review",
+        "Manager required"
+      ],
+      "shared": [
+        "Review",
+        "Manager required"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Review",
+        "Manager required"
+      ],
+      "needed": 1,
+      "found": 1
+    },
+    {
+      "id": "PO-1043",
+      "expected": [
+        "Approved",
+        "Within limit"
+      ],
+      "shared": [
+        "Approved",
+        "Within limit"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Approved",
+        "Within limit"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1044",
+      "expected": [
+        "Approved",
+        "Within limit"
+      ],
+      "shared": [
+        "Approved",
+        "Within limit"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Approved",
+        "Within limit"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1045",
+      "expected": [
+        "Rejected",
+        "Duplicate invoice"
+      ],
+      "shared": [
+        "Rejected",
+        "Duplicate invoice"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Rejected",
+        "Duplicate invoice"
+      ],
+      "needed": 1,
+      "found": 1
+    },
+    {
+      "id": "PO-1046",
+      "expected": [
+        "Rejected",
+        "Blocked supplier"
+      ],
+      "shared": [
+        "Rejected",
+        "Blocked supplier"
+      ],
+      "isolated": [
+        "Rejected",
+        "Blocked supplier"
+      ],
+      "sql": [
+        "Rejected",
+        "Blocked supplier"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1047",
+      "expected": [
+        "Review",
+        "Missing details"
+      ],
+      "shared": [
+        "Review",
+        "Missing details"
+      ],
+      "isolated": [
+        "Review",
+        "Missing details"
+      ],
+      "sql": [
+        "Review",
+        "Missing details"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1048",
+      "expected": [
+        "Review",
+        "Manager required"
+      ],
+      "shared": [
+        "Review",
+        "Manager required"
+      ],
+      "isolated": [
+        "Review",
+        "Manager required"
+      ],
+      "sql": [
+        "Review",
+        "Manager required"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1049",
+      "expected": [
+        "Approved",
+        "Within limit"
+      ],
+      "shared": [
+        "Approved",
+        "Within limit"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Approved",
+        "Within limit"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1050",
+      "expected": [
+        "Review",
+        "Manager required"
+      ],
+      "shared": [
+        "Review",
+        "Manager required"
+      ],
+      "isolated": [
+        "Review",
+        "Missing details"
+      ],
+      "sql": [
+        "Review",
+        "Missing details"
+      ],
+      "needed": 2,
+      "found": 2
+    },
+    {
+      "id": "PO-1051",
+      "expected": [
+        "Review",
+        "Manager required"
+      ],
+      "shared": [
+        "Review",
+        "Manager required"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Review",
+        "Manager required"
+      ],
+      "needed": 1,
+      "found": 1
+    },
+    {
+      "id": "PO-1052",
+      "expected": [
+        "Approved",
+        "Within limit"
+      ],
+      "shared": [
+        "Approved",
+        "Within limit"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Approved",
+        "Within limit"
+      ],
+      "needed": 0,
+      "found": 0
+    },
+    {
+      "id": "PO-1053",
+      "expected": [
+        "Approved",
+        "Within limit"
+      ],
+      "shared": [
+        "Approved",
+        "Within limit"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Approved",
+        "Within limit"
+      ],
+      "needed": 1,
+      "found": 1
+    },
+    {
+      "id": "PO-1054",
+      "expected": [
+        "Review",
+        "Manager required"
+      ],
+      "shared": [
+        "Review",
+        "Manager required"
+      ],
+      "isolated": [
+        "Approved",
+        "Within limit"
+      ],
+      "sql": [
+        "Review",
+        "Manager required"
+      ],
+      "needed": 2,
+      "found": 2
+    }
+  ],
+  "scores": {
+    "shared": {
+      "status": 14,
+      "reason_and_status": 14
+    },
+    "sql": {
+      "status": 14,
+      "reason_and_status": 13
+    },
+    "isolated": {
+      "status": 10,
+      "reason_and_status": 9
+    }
+  },
+  "median_ms": 1159.0,
+  "per_case_calls": 334,
+  "errors": 0,
+  "policy_hits": 14
+}

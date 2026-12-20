@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.log
+run-output/
+local-*/
+BUILD_PROMPT.txt
+.ruff_cache/
+.pytest_cache/
+*.part
+.in-progress
+checkpoint.json
+hold.json

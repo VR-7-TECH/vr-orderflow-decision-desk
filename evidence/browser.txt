@@ -1,0 +1,6 @@
+Seven widths checked from 320 to 1440 px, including all five views.
+All 14 decisions, SHA-256 report checks and non-spend controls passed.
+12 amount cases, missing memory, scope, expiry, search and back navigation passed.
+Exports matched source. Print excluded the scenario. Modified report failed the hash check.
+Offline exercise labelled and separate from recorded evidence.
+No external browser requests, uncaught page errors or page-width overflow.

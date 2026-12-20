@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VR OrderFlow • Decision Desk</title>
+<style>
+:root{--ink:#102f32;--muted:#52666a;--bg:#f5f5ef;--paper:#fff;--line:#d7ded9;--accent:#006d59;--wash:#e5f5ee;--gold:#894700;--sand:#fff0d7;--red:#982e2c;--redbg:#ffebe8;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.47 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body.high{--ink:black;--muted:#161616;--bg:white;--line:#333;--accent:#004035;--gold:#5a2700;--sand:#ffeeb9;--wash:#d9ffec}
+button,input,select{font:inherit;color:inherit;min-height:41px;background:var(--paper);border:1px solid #b7c8c3;border-radius:7px;padding:8px 13px;max-width:100%}
+button,summary{cursor:pointer;font-weight:600}button{font-size:14px}button:hover{border-color:var(--accent);background:var(--wash)}
+:focus-visible{outline:3px solid #086df9;outline-offset:3px}
+button.main{background:var(--accent);color:white;border-color:var(--accent)}
+button.main:hover{background:#004c40}
+button.link{border:none;color:var(--accent);background:none;padding:3px 0;min-height:32px;text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h2{font-size:31px}h3{font-size:20px}h4{font-size:16px}
+p,small{color:var(--muted)}small{font-size:13px}code,pre,.mono{font-family:ui-monospace,Consolas,'Liberation Mono',monospace;font-size:13px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;max-height:380px;overflow:auto;padding:15px;background:var(--bg);color:var(--ink)}
+.wrap,nav,footer{width:min(1230px,94%);margin:auto}
+header{background:#102f32;color:white}
+nav,.line,.end,.bar,.split,.tools,.meta,.actions,.tabs{display:flex;align-items:center;gap:12px}
+nav{min-height:68px;gap:16px}
+#home,#contrast{color:white;background:transparent;border:0;display:flex;align-items:center;gap:8px;padding:3px 0}
+#home{font-size:21px;letter-spacing:-.7px}
+#home svg{width:34px;height:34px}#home:hover,#contrast:hover{color:#91f6ce}
+#home em{font-style:normal;color:#92edc8}nav>span{border-left:1px solid #658184;padding-left:16px;color:#d6e6df;font-size:16px}
+#mode{margin-left:auto;font:600 13px/1.3 'Segoe UI',Arial,sans-serif;color:#a8f2d2}
+#mode:before{content:'◉';margin-right:7px}
+#contrast{font-size:13px;padding-left:5px}
+#contrast svg{width:18px}
+.eyebrow{font-size:11.5px;text-transform:uppercase;font-weight:700;letter-spacing:1.6px;color:var(--muted)}
+.splash{width:min(1040px,92%);margin:clamp(40px,10vh,118px) auto 0}
+.cover{display:grid;grid-template-columns:1.21fr 1fr;align-items:center;gap:7%}
+h1{font:normal clamp(46px,5.5vw,79px)/1.01 var(--serif);letter-spacing:-.049em;margin:20px 0}
+h1 span{color:var(--accent);font-style:italic}
+.lead{font-size:18px;max-width:425px;margin-bottom:28px}
+.cover .eyebrow{color:var(--accent)}
+#reveal{display:inline-flex;align-items:center;gap:32px;font-size:16px;padding:13px 20px}
+#reveal span{font-size:22px;line-height:1}
+.ticket{background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 30px #1032310a,0 3px 6px #10323108;border-radius:10px;position:relative;overflow:hidden}
+.ticket>.line:first-child{background:#153e3f;color:white;padding:17px 26px}.ticket>.line:first-child *{color:white}
+.ticketBody{padding:22px 26px 10px}
+.ticketPrice{font-size:46px;letter-spacing:-2.1px;line-height:1.2;margin:3px 0 20px}
+.ticketBody .line{justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}
+.ticketBody .line p{font-size:14px}
+.ticketFoot{border-top:2px dashed var(--line);padding:17px 26px;background:#fbfcf9;color:var(--muted);font-size:13px}
+.ticketFoot i{height:25px;width:93px;background:repeating-linear-gradient(90deg,#324d50 0 2px,transparent 2px 5px,#324d50 5px 6px,transparent 6px 8px,#324d50 8px 12px,transparent 12px 14px,#324d50 14px 15px,transparent 15px 18px)}
+.under{margin-top:clamp(30px,8vh,90px);padding-top:18px;border-top:1px solid #cad3ce;font-size:14px;flex-wrap:wrap}
+.split,.bar,.end,footer{justify-content:space-between}
+.end,.line,.tools,.meta,.actions,.bar,.split,footer{flex-wrap:wrap}.push{margin-left:auto}
+.bar{padding:19px 0 16px}.bar h2{font-size:24px}.bar h2 span{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:400;margin-left:9px}
+.workspace{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px;align-items:start}
+aside,article,.sheet{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+aside{overflow:hidden}.filters{padding:14px;display:grid;gap:9px}
+#list{max-height:clamp(415px,calc(100vh - 350px),625px);overflow-y:auto}
+.order{background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);padding:13px 15px;width:100%;display:block;text-align:left}
+.order[aria-current=true]{background:var(--wash);box-shadow:inset 4px 0 var(--accent)}
+.order .line{justify-content:space-between;gap:5px}.order small{font-weight:400;font-size:12px}.order .line+.line{margin-top:5px}
+.order .mono{font-weight:700}.order strong{font-size:16px}
+.pill{display:inline-block;border-radius:5px;font-size:12px;line-height:1.5;padding:3px 8px;font-weight:700;white-space:nowrap}
+.Approved,.green{color:var(--accent);background:var(--wash)}
+.Review,.amber{color:var(--gold);background:var(--sand)}
+.Rejected{color:var(--red);background:var(--redbg)}
+.top{padding:21px 27px 0}.top h2{font-size:26px}.price{font-size:29px;letter-spacing:-.9px;font-weight:bold}
+.meta{gap:4px 16px;color:var(--muted);margin-top:3px;font-size:14px}
+.tabs{margin-top:12px;gap:24px;border-bottom:1px solid var(--line);flex-wrap:wrap;row-gap:0}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:11px 0;background:none}
+.tabs button[aria-pressed=true],.tabs button:hover{color:var(--accent);border-color:var(--accent)}
+#panel{padding:22px 27px 25px;min-height:390px}
+#panel h2{font-size:28px}.order:not([aria-current=true]):hover{background:#f3f6f4}.note{margin-top:6px;font-size:16px}
+.box{background:#f3f6f4;border-radius:9px;padding:18px 20px;margin:16px 0}
+.high .box{border:1px solid}
+.math{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:16px}
+.math b{display:block;font-size:clamp(24px,2.8vw,37px);letter-spacing:-.04em;line-height:1.1}
+.math>span{font-size:25px;color:var(--muted)}.math>div:nth-child(3){text-align:center}
+.math>div:last-child{text-align:right}.math small{display:block;margin-top:4px}
+.gauge{display:flex;border-radius:3px;height:11px;position:relative;background:#dce4e1;margin:22px 0 13px}
+.gauge i{background:#244e54;border-radius:3px}.gauge i+i{background:#19a27b;border-left:2px solid white}
+.gauge u{position:absolute;top:-6px;bottom:-6px;border-left:3px solid var(--gold)}
+.gauge+div{font-size:14px;font-weight:600}
+.source{padding:13px 16px;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.source p{font-size:14px;margin-top:3px}.source code{display:block;margin-top:5px}
+.source .row{display:flex;align-items:start;gap:12px}
+.status{display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:29px;border-radius:7px;background:var(--wash);color:var(--accent);font-size:14px;font-weight:700}
+.actions{gap:16px;margin-top:16px}.actions small{max-width:70%}
+details{margin:14px 0;border-top:1px solid var(--line);padding-top:12px}
+summary{font-size:14px;color:var(--accent)}summary+p,summary+div{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stats>div{background:#f3f6f4;padding:14px 16px;border-radius:8px}
+.stats b{display:block;font-size:27px;letter-spacing:-.8px}
+.traceRow{display:grid;grid-template-columns:1.18fr 1.4fr .6fr;gap:12px;align-items:center;font-size:14px;border-top:1px solid var(--line);padding:10px 0}
+.traceRow:last-child{border-bottom:1px solid var(--line)}
+.traceRow code{color:var(--accent);font-size:13px;font-weight:bold}.traceRow small{text-align:right}
+.tag{padding:3px 7px;border-radius:4px;background:#eaf1ef;color:var(--ink);font-size:12px}
+#amount{width:154px;font-weight:bold;font-size:19px;padding:8px}
+.sets{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:15px 0}
+.sets label{font-weight:600}.sets button{min-height:37px}
+.experiment{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}
+.experiment>div{padding:17px 18px;border:1px solid var(--line);border-radius:10px}
+.experiment h3{margin:10px 0 6px}.experiment p{font-size:14px}
+dialog{border:1px solid var(--line);border-radius:12px;width:min(960px,93%);padding:22px;background:white;color:var(--ink)}
+dialog::backdrop{background:#092d32b0}dialog pre{max-height:65vh;padding:22px;line-height:1.6;margin-bottom:0}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:12px 20px;background:#103233;color:white;border-radius:8px;z-index:9}
+#notice:empty{display:none}footer{display:flex;gap:7px;padding:15px 0 18px;font-size:12px;color:var(--muted)}
+#paper{display:none}#empty{padding:15px}
+@media(max-width:1040px){.workspace{grid-template-columns:230px minmax(0,1fr);gap:12px}.order{padding:12px 10px}.top,#panel{padding-left:19px;padding-right:19px}.tabs{column-gap:15px}.cover{gap:5%}.math{gap:8px}.price{font-size:24px}.bar h2 span{display:none}}
+@media(max-width:850px){.workspace{display:flex;flex-direction:column}.workspace>*{width:100%}.filters{grid-template-columns:1fr 1fr;padding:9px}.filters input{min-width:0;width:100%}#list{display:flex;overflow:auto;max-height:108px}.order{min-width:211px;border-right:1px solid var(--line)}.top{padding-top:15px}nav>span{display:none}.cover{grid-template-columns:1fr 1fr}.bar{padding:14px 0}.splash{margin-top:45px}.ticketBody{padding:18px 17px 9px}.ticketPrice{font-size:38px}}
+@media(max-width:680px){.splash{margin-top:26px}.cover{display:flex;flex-direction:column;gap:20px;align-items:stretch}.ticketBody .line{padding:8px 0}.ticketBody .line p,.ticketBody .line b{font-size:14px}.ticket>.line,.ticketFoot{padding:12px 17px}.ticketPrice{font-size:31px;margin-bottom:13px}h1{font-size:clamp(38px,10.5vw,57px);margin:13px 0}h1 br{display:none}.lead{font-size:16px;margin-bottom:15px}#reveal{font-size:15px;padding:11px 15px}.under{margin:20px 0;gap:5px}.under p{font-size:13px}nav{padding:10px 0;min-height:56px;gap:7px;flex-wrap:wrap}#home{font-size:17px}#home svg{width:25px}#mode{font-size:11px;max-width:113px;text-align:right}#contrast span{display:none}.bar h2{font-size:20px}.bar,.tools{gap:6px}.tools button{padding:6px 8px;font-size:13px}.tools{flex:1;justify-content:end}.tabs{column-gap:15px}.tabs button{font-size:13px;padding:7px 0}.meta,.line,.actions,.split{gap:6px 11px}.top,#panel{padding:15px 14px}.top{padding-bottom:0}.top h2,.price{font-size:21px}.meta{font-size:13px}#panel h2{font-size:23px}.note{font-size:14px}.math b{font-size:clamp(15px,4.6vw,23px)}.math small{font-size:11px}.math>span{font-size:16px}.math{gap:4px}.box,.source{padding:12px}.gauge+div{font-size:13px}.traceRow{grid-template-columns:1fr auto;gap:5px}.traceRow>span{grid-column:1/-1;grid-row:2}.stats{gap:5px}.stats>div{padding:9px 8px}.stats b{font-size:21px}.stats small{font-size:12px}.experiment{grid-template-columns:1fr}.actions small{max-width:100%}.actions button{margin:0}.filters select,.filters input{font-size:14px;padding:7px}#panel .push{margin-left:0}.sets{gap:7px}.sets button{font-size:13px;padding:6px 8px}.line,.meta,.split,.end{overflow-wrap:anywhere}}
+@media(max-width:430px){.math{display:block}.math>div{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;padding:4px 0}.math span{display:none}.math small{font-size:13px}.math b{font-size:21px}.math>div:last-child{border-top:1px solid var(--line)}.bar h2{display:none}.tools{justify-content:space-between}.source .row{gap:7px}#home{gap:4px}.traceRow code{font-size:12px}}
+@media(forced-colors:active){button[aria-current=true],button[aria-pressed=true]{outline:2px solid Highlight}.gauge{display:none}}
+@media print{body{background:white}body>*{display:none!important}#paper{display:block!important;color:black;padding:12mm}#paper pre{font:11pt/1.5 sans-serif;max-height:none;overflow:visible;background:white;padding:0;color:black}#paper h2{margin:12px 0}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Application">
+<button id="home" title="Return to the opening question"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 10L18 2l15 8-15 8Z" stroke="#8deccb" stroke-width="3" stroke-linejoin="round"/><path d="m3 17 15 8 15-8M3 25l15 8 15-8" stroke="#8deccb" stroke-width="3" stroke-linejoin="round"/></svg><b><em>VR</em> OrderFlow</b></button>
+<span>Decision Desk</span><strong id="mode"></strong>
+<button id="contrast" aria-label="High contrast" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>Contrast</span></button>
+</nav></header>
+<main>
+<section id="splash" class="splash">
+<div class="cover">
+<div><div class="eyebrow">Purchasing review &nbsp; / &nbsp; Case 02</div>
+<h1>Would you<br> approve a<br> <span>$4,600</span> purchase?</h1>
+<p class="lead">The supplier is cleared. The invoice is new. The manager review threshold is $7,500.</p>
+<button class="main" id="reveal">Reveal the decision <span aria-hidden="true">→</span></button></div>
+<section class="ticket" aria-label="Current request"><div class="line"><b>Purchase request</b><span class="mono push">PO-1042</span></div>
+<div class="ticketBody"><div class="eyebrow">Amount requested · USD</div>
+<h2 class="ticketPrice">$4,600.00</h2><div class="line"><p>Supplier</p><b>Ironwood Supply</b></div>
+<div class="line"><p>Project</p><b>Mill retrofit</b></div><div class="line"><p>Invoice</p><b class="mono">INV-407</b></div>
+<div class="line"><p>Requested</p><b>Dec 8, 10:00 AM CST</b></div></div>
+<div class="ticketFoot line"><i aria-hidden="true"></i><span class="push mono">North Pier &nbsp; / &nbsp; 2026</span></div></section>
+</div>
+<div class="line split under"><p>14 fictional decisions &nbsp; · &nbsp; No purchases are executed</p><button class="link" data-open="PO-1042">Browse the casebook →</button></div>
+</section>
+<div class="wrap" id="work" hidden>
+<div class="bar"><h2>Casebook <span>14 purchasing decisions</span></h2>
+<div class="tools"><button id="print">Print case</button><button id="getjson">Trace JSON ↓</button><button class="main" id="getreport">Export audit ↓</button></div></div>
+<div class="workspace"><aside aria-label="Case list"><div class="filters"><input type="search" id="search" aria-label="Search orders" placeholder="Find order"><select id="state" aria-label="Filter decisions"><option value="">All decisions</option><option>Approved</option><option>Review</option><option>Rejected</option></select></div>
+<div id="list"></div></aside>
+<article><div id="top" class="top"></div><div id="panel"></div></article></div>
+<footer><span>Fictional orders &nbsp; · &nbsp; No purchase executed</span><span id="store"></span></footer>
+</div></main>
+<dialog id="preview" aria-labelledby="reportTitle"><div class="split"><h3 id="reportTitle">Audit report &nbsp; / &nbsp; 14 decisions</h3><button id="close">Close</button></div><pre tabindex="0" id="reportBody"></pre></dialog>
+<div id="notice" role="status"></div><div id="paper"></div>
+<script>
+const db=__DATA__;
+
+'use strict';
+const $=id=>document.getElementById(id), h=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const usd=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:c%100?2:0,maximumFractionDigits:2}).format(c/100);
+const rows=db.rows, find=id=>rows.find(x=>x.id===id), recorded=!!rows[0].trace.artifact_hash, native=!!rows[0].trace.native_traces?.decision;
+let d=rows[1], tab=0, timer;
+const tabs=['Decision','Meko trace','What if?','Shared learning','Recovery'];
+const pill=s=>`<span class="pill ${s}">${{Approved:'✓',Review:'◇',Rejected:'×'}[s]} ${s}</span>`;
+const link=(id,caption=id)=>`<button class="link" data-open="${id}">${h(caption)} →</button>`;
+const go=(i,label,cls='main')=>`<button class="${cls}" data-tab="${i}">${label} →</button>`;
+const raw=(name,obj)=>`<details><summary>${name}</summary><pre>${h(JSON.stringify(obj,null,2))}</pre></details>`;
+const mode=recorded?(native?'Recorded Meko Local':'Recorded Meko MCP'):'Offline exercise';
+$('mode').textContent=mode;
+$('store').textContent=mode+'  /  '+rows[0].store+' ledger  /  P7 v3';
+function notify(message){
+ clearTimeout(timer);$('notice').textContent=message;
+ timer=setTimeout(()=>$('notice').textContent='',3300);
+}
+function list(){
+ const q=$('search').value.trim().toLowerCase(), s=$('state').value;
+ const matches=rows.filter(x=>(!s||x.status===s)&&[...Object.values(x.raw),x.vendor,x.rule,x.title,x.alias?'CR-17':'',x.raw.cents/100].join(' ').toLowerCase().includes(q));
+ $('list').innerHTML=matches.map(x=>`<button class="order" data-open="${x.id}" aria-current="${x===d}">
+   <span class="line"><span class="mono">${x.id}</span><strong>${usd(x.raw.cents)}</strong></span>
+   <span class="line"><small>${h(x.raw.vendor)}</small>${pill(x.status)}</span></button>`).join('')||'<p id="empty">No matching order. Clear the search or change the filter.</p>';
+}
+function math(past,request){
+ const sum=past+request, limit=d.limit, scale=Math.max(sum,limit)*1.12;
+ const tone=sum>=limit?'gold':'accent';
+ const delta=sum===limit?'Exactly at the threshold':usd(Math.abs(sum-limit))+(sum>limit?' above':' below')+' the threshold';
+ return `<div class="box"><div class="math"><div><b>${usd(past)}</b><small>Earlier approvals</small></div>
+ <span>+</span><div><b>${usd(request)}</b><small>This request</small></div><span>=</span>
+ <div><b style="color:var(--${tone})">${usd(sum)}</b><small>Combined total</small></div></div>
+ <div class="gauge" aria-hidden="true"><i style="width:${100*past/scale}%"></i><i style="width:${100*request/scale}%"></i><u style="left:${100*limit/scale}%"></u></div>
+ <div class="split" style="color:var(--${tone})"><span>${delta}</span><span>${usd(limit)} limit</span></div></div>`;
+}
+function source(x){
+ const hours=d.raw.hour-x.raw.hour;
+ return `<div class="source"><div class="line"><span class="status">✓</span><b>${usd(x.raw.cents)} approved ${hours}${hours===1?' hour':' hours'} earlier</b>${link(x.id)}</div>
+ <p>${h(x.vendor)} &nbsp; · &nbsp; ${h(x.raw.project)} &nbsp; · &nbsp; ${h(x.date)} &nbsp; · &nbsp; ${h(x.raw.invoice)}</p></div>`;
+}
+function rule(){
+ const line=db.policy.split('\n').find(x=>x.startsWith(d.rule));
+ return `<details id="policy"><summary>${d.rule} &nbsp; · &nbsp; Read the original rule</summary><p>${h(line)}</p>
+ <small>P7 v3 &nbsp; / &nbsp; Effective December 1, 2026</small></details>`;
+}
+function overview(){
+ const r=d.raw;
+ let why=h(d.why), sourceHTML=d.prior.map(id=>source(find(id))).join('');
+ if(d.id==='PO-1042') why='Meko found another agent’s approval for this supplier and project. A manager must review the new request.';
+ if(d.id==='PO-1043') why='North dock is a different project. The mill retrofit approval stays separate.';
+ if(d.id==='PO-1052') why='The earlier mill approval is exactly 24 hours old. It falls outside the review window.';
+ if(d.id==='PO-1044') why='The project matches, but Portage Works is a different supplier.';
+ if(d.id==='PO-1051') why='One cent brings the total to exactly $7,500. A manager must decide.';
+ const explanation=`<div class="line split"><h2>${h(d.title)}</h2><span class="tag">${d.rule} &nbsp; · &nbsp; ${h(d.store)} ledger</span></div><p class="note">${why}</p>`;
+ const omitted={'PO-1043':'Different project','PO-1044':'Different supplier','PO-1052':'Exactly 24 hours old'};
+ let scope=sourceHTML||(omitted[d.id]?`<div class="source"><div class="line"><b>Excluded &nbsp; · &nbsp; ${omitted[d.id]}</b>${link('PO-1041')}</div><p>Ironwood Supply &nbsp; / &nbsp; Mill retrofit &nbsp; / &nbsp; $4,800</p></div>`:
+ '<p>No earlier approvals matched this supplier, project and time window.</p>');
+ return explanation+(d.alias?'<div class="source"><b>CR-17 resolved the supplier</b><p>IW Industrial is another name for Ironwood Supply. The spending rule still applies.</p></div>':'')+
+ (d.rule==='P7.3'?math(d.past,r.cents)+scope:`<div class="box"><b>${h(d.events[1][1])}</b><p>${h(d.events[3][1])}</p></div>`+(d.title==='Duplicate invoice'?sourceHTML:''))+
+ (d.rule==='P7.3'?'<p style="margin-top:14px">A manager reviews totals of $7,500 or more for the same supplier and project within 24 hours.</p>':'')+
+ rule()+`<div class="actions">${go(1,'Inspect the trace')} ${go(2,'Test a different amount','link')}
+ ${d.id==='PO-1042'?link('PO-1043','Compare projects'):link('PO-1042','Original case')}</div>`;
+}
+function trace(){
+ if(!recorded)return '<h2>Offline exercise</h2><p class="note">This run used an in-memory list. No Meko calls, native traces or audit readbacks were made.</p>'+raw('Local decision',d.events);
+ const t=d.trace, ev=t.evidence[0], kb=ev.knowledge_base[0], ids=t.conversation_ids;
+ const tools=Object.values(t.native_traces).flatMap(turns=>turns.flatMap(m=>m.calls));
+ const role=(tool,a)=>t.calls.find(c=>c.tool===tool&&c.agent===a);
+ const tool=(name,a,label)=>{
+    const c=role(name,a);if(!c)return '';
+    const n=tools.find(x=>x.tool===name&&x.agent_id===a);
+    return `<div class="traceRow"><code>${h(name)}${n?' &nbsp; #'+h(n.id):''}</code><span>${h(label)}</span><small>${h(c.elapsed_ms)} ms</small></div>`;
+ };
+ const used=ev.memory.filter(m=>d.prior.some(id=>m.memory.startsWith('Approved '+id+' '))||d.alias&&m.memory.startsWith('Review CR-17'));
+ return `<div class="line split"><h3>${mode}</h3><small>${t.calls.length} MCP calls &nbsp; · &nbsp; ${d.elapsed} ms</small></div>
+ <div class="source"><b>Decision conversation</b><code>${h(ids.decision)}</code>
+ <p>${used.length?'Shared evidence · '+used.map(x=>h(x.memory.split(' | ')[0])).join(' · '):'No in-scope commitment used.'}</p></div>
+ <div class="eyebrow" style="margin:15px 0 8px">Selected calls &nbsp; / &nbsp; client time</div>
+ ${tool('memory_search','history-reader',ev.memory.length+' retrieved · '+used.length+' used')}
+ ${tool('context_search','policy-reader','P7 v3 · '+d.rule)}
+ ${tool('memory_add','reviewer','Reviewer memory written')}
+ ${tool('artifact_put','auditor','Report stored')}
+ ${tool('artifact_get','auditor','Report read back byte for byte')}
+ <div class="line split" style="margin-top:14px"><div><b id="hashstate">Audit report · SHA-256</b></div>
+ <button id="verifyHash">Recheck report</button></div>
+ <code>${h(t.artifact_hash)}</code>
+ <details><summary>Memory sources and agent handoffs</summary>
+ ${ev.memory.map(m=>{
+ const source=rows.find(x=>x.trace.turns.reviewer?.some(u=>u.output.startsWith('Saved '+m.id+' | ')));
+ return `<div class="source"><b>${used.includes(m)?'Used':'Retrieved, outside scope'}</b><p>${h(m.memory)}</p>
+ <code>${h(m.id)}</code>${source?link(source.id,'Reviewer at '+source.id):''}</div>`
+ }).join('')||'<p>No memories returned.</p>'}
+ ${Object.entries(ids).map(([a,v])=>`<p>${h(a)} &nbsp; <code>${h(v)}</code></p>`).join('')}</details>
+ <details><summary>Policy retrieved from Meko</summary><p>Document ${h(kb.document_id)}</p><pre>${h(kb.chunk_text)}</pre></details>
+ ${raw('All MCP receipts and native events',t)}`;
+}
+async function checkHash(){
+ const target=$('hashstate'), t=d.trace;
+ try{
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t.turns.decision[0].output));
+   const ok=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===t.artifact_hash;
+   target.textContent=ok?'✓ Report matches the saved digest':'Mismatch. Hold for review.';
+   target.style.color=ok?'var(--accent)':'var(--red)';
+ }catch{target.textContent='Use verify.py to check the saved digest.'}
+}
+function scenario(){
+ return `<h3>Try a different request</h3><p class="note">Only this calculation changes. The original ${d.id} stays ${d.status.toLowerCase()==='review'?'in review':d.status.toLowerCase()}.</p>
+ <div class="sets"><label for="amount">Amount in USD</label><input id="amount" type="text" inputmode="decimal" maxlength="12" autocomplete="off" value="${d.raw.cents/100}">
+ <button data-amount="2000">$2,000</button>${d.id==='PO-1042'?'<button data-amount="2700">$2,700</button>':''}<button data-amount="${d.raw.cents/100}">Reset</button></div>
+ ${d.id==='PO-1042'?'<div class="sets"><label for="scope">Evidence</label><select id="scope"><option value="same">Same project · 2 hours earlier</option><option value="different">Different project · North dock</option><option value="expired">Exactly 24 hours earlier</option><option value="missing">Remove the memory hit</option></select></div>':''}
+ <div id="result" role="status"></div><div class="actions">${go(0,'Return to saved decision','link')}<small>No writes to memory or the ledger</small></div>`;
+}
+function simulate(){
+ const input=$('amount'), val=input.value.trim(), m=/^([0-9]{1,8})(?:\.([0-9]{1,2}))?$/.exec(val), scope=$('scope')?.value||'same';
+ const cents=m?Number(m[1])*100+Number((m[2]||'').padEnd(2,'0')):0;
+ const prior=['different','expired'].includes(scope)?0:d.past;
+ const status=prior+cents>=d.limit?'Review':'Approved';
+ let result=`<div class="line">${pill(status)}<b>${status==='Review'?'Manager required':'Within limit'}</b><small>Scenario only</small></div>`+math(prior,cents);
+ if(d.rule!=='P7.3')result=`<div class="box">${pill(d.status)} ${h(d.why)}</div>`;
+ if(scope==='missing')result='<div class="box">'+pill('Review')+' <b>Evidence gap</b><p>The ledger shows PO-1041 but the reader cannot confirm it. Reconcile the missing approval before acting.</p></div>';
+ if(!m||cents<1||cents>1000000000)result='<p class="box">Enter a positive USD amount up to $10 million with at most two decimal places.</p>';
+ $('result').innerHTML=result;
+}
+
+
+function learn(){
+ const x=db.study.experiment;
+ if(!x)return '<p>This recording does not include a paired test.</p>';
+ const a=x.before,b=x.after, note=b.trace.evidence?.[0].memory.find(m=>m.memory.startsWith('Review CR-17'));
+ return `<div class="line split"><h3>Who is IW Industrial?</h3><span class="tag">${a.id} &nbsp; / &nbsp; Identity test</span></div>
+ <p class="note">Two sessions check the same $2,000 mill retrofit request against eight saved decisions.</p>
+ <div class="experiment"><div><div class="eyebrow">First session</div><h3>${pill(a.status)} &nbsp; Unknown supplier</h3>
+ <p>The reader cannot link IW Industrial to earlier approvals.</p>
+ <p class="mono">${h(a.trace.conversation_ids?.['history-reader']||'Local exercise')}</p></div>
+ <div id="second"><div class="eyebrow">Second session</div><h3>Can it use a correction?</h3><p>Keep the policy, request and ledger fixed.</p></div></div>
+ <div class="source"><div class="split"><b>CR-17 &nbsp; · &nbsp; ${x.reviewer==='simulated'?'Simulated reviewer':'Operator confirmation'}</b>
+ <button id="teach" class="main">Reveal correction →</button></div><div id="correction" hidden>
+ <p>IW Industrial is another name for Ironwood Supply. The correction can resolve identity only.</p>
+ ${note?`<code>Reviewer memory &nbsp; ${h(note.id)}</code>`:''}
+ <button id="after" class="link">Show the next session →</button></div></div>
+ <small>${recorded?'Recorded experiment':'Offline exercise'} &nbsp; · &nbsp; No ledger entries added &nbsp; · &nbsp; Neither result creates an order</small>
+ <div class="actions">${link('PO-1050','See why $3,200 still needs review')}${go(4,'Inspect recovery','link')}</div>
+ ${raw('Both session records',x)}`;
+}
+function recovery(){
+ const info=db.study.recoveries?.at(-1), metrics=db.metrics;
+ if(!info) return '<h2>No restart recorded</h2><p class="note">Run the two-process reproduction to inspect a real interruption.</p>';
+ return `<h3>Restarted after ${info.after}</h3><p class="note">An injected stop ended the first process. The next process started with an empty ledger.</p>
+ <div class="stats"><div><b>${info.remote_reads.length}</b><small>Meko conversations checked</small></div>
+ <div><b>${info.restored}</b><small>Decisions restored</small></div><div><b style="color:var(--accent)">${info.retry_inserts}</b><small>Duplicate inserts</small></div></div>
+ <div class="source"><h4>How the restart worked</h4><p>The worker compared saved turns with Meko, recalculated each decision and retried each insert. ${info.approved} approvals survived the restart.</p></div>
+ <div class="source"><div class="split"><b>${rows.length} completed decisions</b><span class="tag">${metrics.per_case_calls} case calls · ${metrics.errors} errors</span></div>
+ <p>All ${metrics.found} of ${metrics.needed} required facts were retrieved. The recorded median was ${metrics.median_ms.toLocaleString('en-US')} ms per case.</p></div>
+ <div class="actions"><button class="main" id="audit">Export audit report ↓</button>${link('PO-1042','Original case')}</div>
+ <details><summary>Compare the three routes</summary>
+ <div class="source"><b>Correct decision and reason</b><p>Shared context and ledger &nbsp; ${metrics.scores.shared.reason_and_status}/14</p>
+ <p>Exact approvals only &nbsp; ${metrics.scores.sql.reason_and_status}/14</p><p>Request alone &nbsp; ${metrics.scores.isolated.reason_and_status}/14</p>
+ <p>SQL alone got all statuses right but missed the reason for PO-1050. These are scripted checks, with no production accuracy claim.</p></div>
+ <p>Timing excludes setup, restart and final ledger inserts. PO-1049 includes both identity probes. Case call counts exclude the two probes, setup and restart.</p></details>
+ ${raw('Recovery receipts',info)}`;
+}
+function printCase(){
+ const text=d.trace.turns?.decision[0].output||d.events.map(x=>x.join(' · ')).join('\n');
+ $('paper').innerHTML=`<h3>VR OrderFlow · Decision Desk</h3><p>${mode} &nbsp; / &nbsp; ${h(d.store)} &nbsp; / &nbsp; Fictional case</p>
+ <h2>${d.id} &nbsp; · &nbsp; ${d.status}</h2><pre>${h(text)}</pre>
+ ${recorded?`<p>Decision conversation</p><code>${h(d.trace.conversation_ids.decision)}</code><p>Audit report SHA-256</p><code>${h(d.trace.artifact_hash)}</code>`:''}
+ <p>Original record only. What-if values are excluded.</p>`;
+}
+function show(){
+ const r=d.raw;
+ $('top').innerHTML=(tab<3?`<div class="line"><span class="mono">${d.id}</span>${pill(d.status)}<small class="push">${h(d.date)}</small></div>
+ <div class="line split"><h2>${h(r.vendor)}</h2><span class="price">${usd(r.cents)}</span></div>
+ <div class="meta"><span>${h(r.project||'Project unspecified')}</span><span>${h(r.invoice)}</span><span>Policy P7 v3</span></div>`:
+ `<div class="line split"><h2>${tab===3?'Shared learning':'Workflow recovery'}</h2><span class="tag">${mode}</span></div>`)+
+ `<div class="tabs" aria-label="Case views">${tabs.map((name,i)=>`<button data-tab="${i}" aria-pressed="${i===tab}">${name}</button>`).join('')}</div>`;
+ $('panel').innerHTML=[overview,trace,scenario,learn,recovery][tab]();
+ if(tab===2){$('amount').oninput=simulate;if($('scope'))$('scope').onchange=simulate;simulate()}
+ printCase();
+}
+function navigate(id,index=0){
+ const row=find(id);if(!row)return;
+ d=row;tab=index;
+ $('splash').hidden=true;$('work').hidden=false;
+ list();show();
+ const active=()=>document.querySelector('.order[aria-current=true]');
+ if(!active()){$('search').value='';$('state').value='';list()}
+ active()?.scrollIntoView({block:'nearest',inline:'nearest'});
+ document.querySelector('.tabs [aria-pressed=true]').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function openCase(id){
+ if(location.hash==='#'+id)navigate(id);
+ else {history.pushState(null,'','#'+id);navigate(id)}
+}
+function fromURL(){
+ const x=find(location.hash.slice(1));
+ if(x)navigate(x.id);else{$('work').hidden=true;$('splash').hidden=false;window.scrollTo(0,0)}
+}
+function save(name,text,type='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);notify('Exported 14 decisions · '+name);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open)return openCase(b.dataset.open);
+ if(b.dataset.tab!==undefined)return navigate(d.id,Number(b.dataset.tab));
+ if(b.dataset.amount){$('amount').value=b.dataset.amount;simulate();return}
+ switch(b.id){
+ case 'home': history.pushState(null,'',location.href.split('#')[0]);fromURL();$('reveal').focus({preventScroll:true});break;
+ case 'contrast': b.setAttribute('aria-pressed',document.body.classList.toggle('high'));break;
+ case 'reveal':openCase('PO-1042');break;
+ case 'print':window.print();break;
+ case 'getjson':save('OrderFlow-Traces.json',JSON.stringify(rows,null,2),'application/json');break;
+ case 'audit':case 'getreport':
+  save('OrderFlow-Audit.txt',db.audit);
+  $('reportBody').textContent=db.audit;
+  $('preview').showModal();$('reportBody').scrollTop=0;break;
+ case 'close':$('preview').close();break;
+ case 'verifyHash':checkHash();break;
+ case 'teach':b.hidden=true;$('correction').hidden=false;$('after').focus({preventScroll:true});break;
+ case 'after':{
+  const x=db.study.experiment.after;
+  $('second').classList.add('green');$('second').setAttribute('role','status');
+  $('second').innerHTML=`<div class="eyebrow">Second session</div><h3>${pill(x.status)} ${usd(x.total)} total</h3><p>${usd(x.past)} already approved + ${usd(x.raw.cents)} requested. The total is below $7,500.</p><p class="mono">${h(x.trace.conversation_ids?.['history-reader']||'Local exercise')}</p>`;
+  b.hidden=true;break;
+ }
+ }
+});
+$('state').onchange=list;$('search').oninput=list;window.addEventListener('hashchange',fromURL);
+window.addEventListener('beforeprint',()=>{if($('work').hidden){d=rows[1];printCase()}});
+fromURL();
+</script></body></html>

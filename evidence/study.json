@@ -1,0 +1,1353 @@
+{
+  "experiment": {
+    "reviewer": "simulated",
+    "before": {
+      "raw": {
+        "invoice": "INV-517",
+        "project": "Mill retrofit",
+        "vendor": "IW Industrial",
+        "cents": 200000,
+        "id": "PO-2040",
+        "hour": 9
+      },
+      "id": "PO-2040",
+      "vendor": "IW Industrial",
+      "status": "Review",
+      "title": "Missing details",
+      "rule": "P7.2",
+      "why": "Confirm the supplier, project, positive amount and invoice before approval.",
+      "prior": [],
+      "alias": false,
+      "past": 0,
+      "total": 200000,
+      "limit": 750000,
+      "events": [
+        [
+          "Intake",
+          "PO-2040 requests $2,000 for Mill retrofit from IW Industrial. Invoice INV-517."
+        ],
+        [
+          "Supplier check",
+          "Supplier unverified. No earlier approved invoice match."
+        ],
+        [
+          "Shared memory",
+          "No matching approvals in the preceding 24 hours."
+        ],
+        [
+          "Policy check",
+          "P7.2 · Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review."
+        ],
+        [
+          "Decision",
+          "Review. Confirm the supplier, project, positive amount and invoice before approval."
+        ]
+      ],
+      "date": "Dec 08, 17:00 CST",
+      "store": "PostgreSQL",
+      "trace": {
+        "case_id": "PO-2040",
+        "conversation_ids": {
+          "intake": "d2c21658134e5c22bd0678367d64be82",
+          "policy-reader": "0377516d38f9571a84cfdc2b71688fe3",
+          "history-reader": "47305cb2b01552ce87918cebd720a3cf",
+          "ledger": "204a1f3cb0e75302923aec270395915c",
+          "decision": "4b025b7dc0d2598bacf015f74cc03e19",
+          "auditor": "ce130e79c811558495f1f81f79fa64ab"
+        },
+        "turns": {
+          "intake": [
+            {
+              "message_id": "64c33313c970a00007f17f3879745c5b",
+              "conversation_id": "d2c21658134e5c22bd0678367d64be82",
+              "input": "Record intake evidence for PO-2040",
+              "output": "{\"cents\": 200000, \"hour\": 9, \"id\": \"PO-2040\", \"invoice\": \"INV-517\", \"project\": \"Mill retrofit\", \"vendor\": \"IW Industrial\"}",
+              "created_at": "2026-12-20T15:34:22.489934536Z"
+            }
+          ],
+          "policy-reader": [
+            {
+              "message_id": "62f9cb995d58649ddf1fd1e4d2349b8d",
+              "conversation_id": "0377516d38f9571a84cfdc2b71688fe3",
+              "input": "Record policy-reader evidence for PO-2040",
+              "output": "Retrieved policy for P7 procurement purchase order approval IW Industrial Mill retrofit INV-517 combined spend 24 hours | [{\"id\": \"03b03bb6-3fc8-4524-978d-ff65f8a3229a\", \"chunk_text\": \"North Pier Manufacturing | Fictional procurement policy P7 v3 | USD | effective Dec 1, 2026\\nP7.1 Decline a blocked supplier. Decline a repeat supplier invoice already approved.\\nP7.2 Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.\\nP7.3 Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.\\nP7.4 A reviewer-confirmed vendor alias can resolve identity. It cannot grant an approval or change a limit.\", \"document_id\": \"b7a8a289-e136-4514-84f0-fe9d1b599791\", \"metadata_filters\": {}, \"distance\": 0.4667380452156067, \"match_type\": \"hybrid\", \"rerank_score\": 0.8077627608457608, \"rank\": 8.216501240694788e-06}]",
+              "created_at": "2026-12-20T15:34:23.279381545Z"
+            }
+          ],
+          "history-reader": [
+            {
+              "message_id": "a16915f6e7806f8a9ae7eeeb1e82d186",
+              "conversation_id": "47305cb2b01552ce87918cebd720a3cf",
+              "input": "Record history-reader evidence for PO-2040",
+              "output": "Memory matches for P7 procurement purchase order approval IW Industrial Mill retrofit INV-517 combined spend 24 hours | [{\"id\": \"3209a4a8-bb02-4169-a817-92b4b693cb83\", \"agent_id\": \"reviewer\", \"memory\": \"Approved PO-1044 | Portage Works | Mill retrofit | INV-409 | 460000 cents | hour 4 | purchase order commitment.\", \"score\": 0.527680516242981}, {\"id\": \"cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c\", \"agent_id\": \"reviewer\", \"memory\": \"Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.\", \"score\": 0.48942649364471436}, {\"id\": \"6cbbf5ff-d571-46c3-bcc0-f58c68401c55\", \"agent_id\": \"reviewer\", \"memory\": \"Approved PO-1043 | Ironwood Supply | North dock | INV-408 | 460000 cents | hour 3 | purchase order commitment.\", \"score\": 0.45162832736968994}]",
+              "created_at": "2026-12-20T15:34:23.303496196Z"
+            }
+          ],
+          "ledger": [
+            {
+              "message_id": "fc1ee3d12e1f13b9b1f62ddf527cccf2",
+              "conversation_id": "204a1f3cb0e75302923aec270395915c",
+              "input": "Record ledger evidence for PO-2040",
+              "output": "{\"alias\": false, \"id\": \"PO-2040\", \"limit\": 750000, \"past\": 0, \"prior\": [], \"rule\": \"P7.2\", \"store\": \"PostgreSQL\", \"total\": 200000, \"vendor\": \"IW Industrial\"}",
+              "created_at": "2026-12-20T15:34:23.362512927Z"
+            }
+          ],
+          "decision": [
+            {
+              "message_id": "7ab26c51178c1f520ae98a0ea8998db5",
+              "conversation_id": "4b025b7dc0d2598bacf015f74cc03e19",
+              "input": "Record decision evidence for PO-2040",
+              "output": "PO-2040 | Dec 08, 17:00 CST | Review | Fictional exercise\nIntake | PO-2040 requests $2,000 for Mill retrofit from IW Industrial. Invoice INV-517.\nSupplier check | Supplier unverified. No earlier approved invoice match.\nShared memory | No matching approvals in the preceding 24 hours.\nPolicy check | P7.2 · Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.\nDecision | Review. Confirm the supplier, project, positive amount and invoice before approval.\nPolicy P7 v3 • Internal training only. No purchase was executed.",
+              "created_at": "2026-12-20T15:34:23.381849617Z"
+            }
+          ],
+          "auditor": [
+            {
+              "message_id": "5465e13834445bf97ce5dcce0ddabf9d",
+              "conversation_id": "ce130e79c811558495f1f81f79fa64ab",
+              "input": "Record auditor evidence for PO-2040",
+              "output": "Verified audit report SHA256 a4636b49fd8c4f236109e6231bfe660b0886e054d8b10dc9069779ab13866320",
+              "created_at": "2026-12-20T15:34:23.459439616Z"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "query": "P7 procurement purchase order approval IW Industrial Mill retrofit INV-517 combined spend 24 hours",
+            "knowledge_base": [
+              {
+                "id": "03b03bb6-3fc8-4524-978d-ff65f8a3229a",
+                "chunk_text": "North Pier Manufacturing | Fictional procurement policy P7 v3 | USD | effective Dec 1, 2026\nP7.1 Decline a blocked supplier. Decline a repeat supplier invoice already approved.\nP7.2 Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.\nP7.3 Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.\nP7.4 A reviewer-confirmed vendor alias can resolve identity. It cannot grant an approval or change a limit.",
+                "document_id": "b7a8a289-e136-4514-84f0-fe9d1b599791",
+                "metadata_filters": {},
+                "distance": 0.4667380452156067,
+                "match_type": "hybrid",
+                "rerank_score": 0.8077627608457608,
+                "rank": 8.216501240694788e-06
+              }
+            ],
+            "memory": [
+              {
+                "id": "3209a4a8-bb02-4169-a817-92b4b693cb83",
+                "agent_id": "reviewer",
+                "memory": "Approved PO-1044 | Portage Works | Mill retrofit | INV-409 | 460000 cents | hour 4 | purchase order commitment.",
+                "score": 0.527680516242981
+              },
+              {
+                "id": "cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c",
+                "agent_id": "reviewer",
+                "memory": "Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.",
+                "score": 0.48942649364471436
+              },
+              {
+                "id": "6cbbf5ff-d571-46c3-bcc0-f58c68401c55",
+                "agent_id": "reviewer",
+                "memory": "Approved PO-1043 | Ironwood Supply | North dock | INV-408 | 460000 cents | hour 3 | purchase order commitment.",
+                "score": 0.45162832736968994
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "intake",
+            "ok": true,
+            "id": "d2c21658134e5c22bd0678367d64be82",
+            "elapsed_ms": 11.1
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "d2c21658134e5c22bd0678367d64be82",
+            "agent": "intake",
+            "ok": true,
+            "message_id": "64c33313c970a00007f17f3879745c5b",
+            "elapsed_ms": 17.1
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "policy-reader",
+            "ok": true,
+            "id": "0377516d38f9571a84cfdc2b71688fe3",
+            "elapsed_ms": 17.2
+          },
+          {
+            "tool": "context_search",
+            "conversation_id": "0377516d38f9571a84cfdc2b71688fe3",
+            "agent": "policy-reader",
+            "ok": true,
+            "elapsed_ms": 620.7
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "history-reader",
+            "ok": true,
+            "id": "47305cb2b01552ce87918cebd720a3cf",
+            "elapsed_ms": 37.0
+          },
+          {
+            "tool": "memory_search",
+            "conversation_id": "47305cb2b01552ce87918cebd720a3cf",
+            "agent": "history-reader",
+            "ok": true,
+            "elapsed_ms": 103.2
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "0377516d38f9571a84cfdc2b71688fe3",
+            "agent": "policy-reader",
+            "ok": true,
+            "message_id": "62f9cb995d58649ddf1fd1e4d2349b8d",
+            "elapsed_ms": 22.2
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "47305cb2b01552ce87918cebd720a3cf",
+            "agent": "history-reader",
+            "ok": true,
+            "message_id": "a16915f6e7806f8a9ae7eeeb1e82d186",
+            "elapsed_ms": 13.6
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "ledger",
+            "ok": true,
+            "id": "204a1f3cb0e75302923aec270395915c",
+            "elapsed_ms": 12.3
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "204a1f3cb0e75302923aec270395915c",
+            "agent": "ledger",
+            "ok": true,
+            "message_id": "fc1ee3d12e1f13b9b1f62ddf527cccf2",
+            "elapsed_ms": 34.1
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "decision",
+            "ok": true,
+            "id": "4b025b7dc0d2598bacf015f74cc03e19",
+            "elapsed_ms": 14.0
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "4b025b7dc0d2598bacf015f74cc03e19",
+            "agent": "decision",
+            "ok": true,
+            "message_id": "7ab26c51178c1f520ae98a0ea8998db5",
+            "elapsed_ms": 8.0
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "auditor",
+            "ok": true,
+            "id": "ce130e79c811558495f1f81f79fa64ab",
+            "elapsed_ms": 14.5
+          },
+          {
+            "tool": "artifact_put",
+            "conversation_id": "ce130e79c811558495f1f81f79fa64ab",
+            "agent": "auditor",
+            "ok": true,
+            "content_hash": "a4636b49fd8c4f236109e6231bfe660b0886e054d8b10dc9069779ab13866320",
+            "elapsed_ms": 18.8
+          },
+          {
+            "tool": "artifact_get",
+            "conversation_id": "ce130e79c811558495f1f81f79fa64ab",
+            "agent": "auditor",
+            "ok": true,
+            "content_hash": "a4636b49fd8c4f236109e6231bfe660b0886e054d8b10dc9069779ab13866320",
+            "elapsed_ms": 20.8
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "ce130e79c811558495f1f81f79fa64ab",
+            "agent": "auditor",
+            "ok": true,
+            "message_id": "5465e13834445bf97ce5dcce0ddabf9d",
+            "elapsed_ms": 22.8
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "d2c21658134e5c22bd0678367d64be82",
+            "agent": "intake",
+            "ok": true,
+            "id": "d2c21658134e5c22bd0678367d64be82",
+            "elapsed_ms": 12.7
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "0377516d38f9571a84cfdc2b71688fe3",
+            "agent": "policy-reader",
+            "ok": true,
+            "id": "0377516d38f9571a84cfdc2b71688fe3",
+            "elapsed_ms": 19.5
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "47305cb2b01552ce87918cebd720a3cf",
+            "agent": "history-reader",
+            "ok": true,
+            "id": "47305cb2b01552ce87918cebd720a3cf",
+            "elapsed_ms": 23.1
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "204a1f3cb0e75302923aec270395915c",
+            "agent": "ledger",
+            "ok": true,
+            "id": "204a1f3cb0e75302923aec270395915c",
+            "elapsed_ms": 12.8
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "4b025b7dc0d2598bacf015f74cc03e19",
+            "agent": "decision",
+            "ok": true,
+            "id": "4b025b7dc0d2598bacf015f74cc03e19",
+            "elapsed_ms": 20.9
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "ce130e79c811558495f1f81f79fa64ab",
+            "agent": "auditor",
+            "ok": true,
+            "id": "ce130e79c811558495f1f81f79fa64ab",
+            "elapsed_ms": 16.3
+          }
+        ],
+        "native_traces": {
+          "intake": [
+            {
+              "message_id": "64c33313c970a00007f17f3879745c5b",
+              "started_at": "2026-12-20T15:34:22.489934536Z",
+              "calls": [],
+              "memory_ids": []
+            }
+          ],
+          "policy-reader": [
+            {
+              "message_id": "62f9cb995d58649ddf1fd1e4d2349b8d",
+              "started_at": "2026-12-20T15:34:23.279381545Z",
+              "calls": [
+                {
+                  "id": 198,
+                  "at": "2026-12-20T15:34:22.515584631Z",
+                  "tool": "context_search",
+                  "agent_id": "policy-reader",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 613,
+                  "memory_n": 0,
+                  "kb_n": 1,
+                  "conversation_n": 0,
+                  "read_only": true
+                }
+              ],
+              "memory_ids": []
+            }
+          ],
+          "history-reader": [
+            {
+              "message_id": "a16915f6e7806f8a9ae7eeeb1e82d186",
+              "started_at": "2026-12-20T15:34:23.303496196Z",
+              "calls": [
+                {
+                  "id": 200,
+                  "at": "2026-12-20T15:34:23.1883564Z",
+                  "tool": "memory_search",
+                  "agent_id": "history-reader",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 85,
+                  "memory_n": 3,
+                  "kb_n": 0,
+                  "conversation_n": 0,
+                  "read_only": true
+                }
+              ],
+              "memory_ids": []
+            }
+          ],
+          "ledger": [
+            {
+              "message_id": "fc1ee3d12e1f13b9b1f62ddf527cccf2",
+              "started_at": "2026-12-20T15:34:23.362512927Z",
+              "calls": [],
+              "memory_ids": []
+            }
+          ],
+          "decision": [
+            {
+              "message_id": "7ab26c51178c1f520ae98a0ea8998db5",
+              "started_at": "2026-12-20T15:34:23.381849617Z",
+              "calls": [],
+              "memory_ids": []
+            }
+          ],
+          "auditor": [
+            {
+              "message_id": "5465e13834445bf97ce5dcce0ddabf9d",
+              "started_at": "2026-12-20T15:34:23.459439616Z",
+              "calls": [
+                {
+                  "id": 208,
+                  "at": "2026-12-20T15:34:23.418129934Z",
+                  "tool": "artifact_put",
+                  "agent_id": "auditor",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 0,
+                  "memory_n": 0,
+                  "kb_n": 0,
+                  "conversation_n": 0,
+                  "read_only": false
+                },
+                {
+                  "id": 209,
+                  "at": "2026-12-20T15:34:23.436895251Z",
+                  "tool": "artifact_get",
+                  "agent_id": "auditor",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 1,
+                  "memory_n": 0,
+                  "kb_n": 0,
+                  "conversation_n": 0,
+                  "read_only": true
+                }
+              ],
+              "memory_ids": []
+            }
+          ]
+        },
+        "artifact_hash": "a4636b49fd8c4f236109e6231bfe660b0886e054d8b10dc9069779ab13866320",
+        "policy_hash": "479c33e50ae2c9a1f46a3f385b2e701111ae035f5c692de65b1e35a2b0ce1132"
+      },
+      "elapsed": 1163
+    },
+    "after": {
+      "raw": {
+        "invoice": "INV-517",
+        "project": "Mill retrofit",
+        "vendor": "IW Industrial",
+        "cents": 200000,
+        "id": "PO-2040",
+        "hour": 9
+      },
+      "id": "PO-2040",
+      "vendor": "Ironwood Supply",
+      "status": "Approved",
+      "title": "Within limit",
+      "rule": "P7.3",
+      "why": "$6,800 is below the review threshold. The supplier and invoice checks passed.",
+      "prior": [
+        "PO-1041"
+      ],
+      "alias": true,
+      "past": 480000,
+      "total": 680000,
+      "limit": 750000,
+      "events": [
+        [
+          "Intake",
+          "PO-2040 requests $2,000 for Mill retrofit from IW Industrial. Invoice INV-517."
+        ],
+        [
+          "Supplier check",
+          "CR-17 matches IW Industrial to Ironwood Supply. No earlier approved invoice match."
+        ],
+        [
+          "Shared memory",
+          "Earlier approvals in scope: PO-1041 for $4,800."
+        ],
+        [
+          "Policy check",
+          "P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count."
+        ],
+        [
+          "Decision",
+          "Approved. $6,800 is below the review threshold. The supplier and invoice checks passed."
+        ]
+      ],
+      "date": "Dec 08, 17:00 CST",
+      "store": "PostgreSQL",
+      "trace": {
+        "case_id": "PO-2040",
+        "conversation_ids": {
+          "intake": "3dfba49baab85f5d9f65586cb993123f",
+          "policy-reader": "f0b8a6640416569b90009460ebd38746",
+          "history-reader": "10c16351e1595f55b4e53605f79fe728",
+          "ledger": "bee9bbe0bad05dc4944d0537219867e3",
+          "decision": "f1077036a76158cd89601d80e6a10ca4",
+          "auditor": "b4da8080353951bb82e2d0eeb888e6e4"
+        },
+        "turns": {
+          "intake": [
+            {
+              "message_id": "d9989c1e21d6f2f808d82582ec4792d8",
+              "conversation_id": "3dfba49baab85f5d9f65586cb993123f",
+              "input": "Record intake evidence for PO-2040",
+              "output": "{\"cents\": 200000, \"hour\": 9, \"id\": \"PO-2040\", \"invoice\": \"INV-517\", \"project\": \"Mill retrofit\", \"vendor\": \"IW Industrial\"}",
+              "created_at": "2026-12-20T15:34:24.167267789Z"
+            }
+          ],
+          "policy-reader": [
+            {
+              "message_id": "b6661fb0480a7572e7be6cd72e592994",
+              "conversation_id": "f0b8a6640416569b90009460ebd38746",
+              "input": "Record policy-reader evidence for PO-2040",
+              "output": "Retrieved policy for P7 procurement purchase order approval IW Industrial Mill retrofit INV-517 combined spend 24 hours | [{\"id\": \"03b03bb6-3fc8-4524-978d-ff65f8a3229a\", \"chunk_text\": \"North Pier Manufacturing | Fictional procurement policy P7 v3 | USD | effective Dec 1, 2026\\nP7.1 Decline a blocked supplier. Decline a repeat supplier invoice already approved.\\nP7.2 Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.\\nP7.3 Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.\\nP7.4 A reviewer-confirmed vendor alias can resolve identity. It cannot grant an approval or change a limit.\", \"document_id\": \"b7a8a289-e136-4514-84f0-fe9d1b599791\", \"metadata_filters\": {}, \"distance\": 0.4667380452156067, \"match_type\": \"hybrid\", \"rerank_score\": 0.8077627608457608, \"rank\": 8.216501240694788e-06}]",
+              "created_at": "2026-12-20T15:34:24.496783778Z"
+            }
+          ],
+          "history-reader": [
+            {
+              "message_id": "1f49eaf0aaaca0f6d7f676549c491a5f",
+              "conversation_id": "10c16351e1595f55b4e53605f79fe728",
+              "input": "Record history-reader evidence for PO-2040",
+              "output": "Memory matches for P7 procurement purchase order approval IW Industrial Mill retrofit INV-517 combined spend 24 hours | [{\"id\": \"3209a4a8-bb02-4169-a817-92b4b693cb83\", \"agent_id\": \"reviewer\", \"memory\": \"Approved PO-1044 | Portage Works | Mill retrofit | INV-409 | 460000 cents | hour 4 | purchase order commitment.\", \"score\": 0.527680516242981}, {\"id\": \"cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c\", \"agent_id\": \"reviewer\", \"memory\": \"Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.\", \"score\": 0.48942649364471436}, {\"id\": \"6cbbf5ff-d571-46c3-bcc0-f58c68401c55\", \"agent_id\": \"reviewer\", \"memory\": \"Approved PO-1043 | Ironwood Supply | North dock | INV-408 | 460000 cents | hour 3 | purchase order commitment.\", \"score\": 0.45162832736968994}, {\"id\": \"32cbb9a9-f5b2-4ab0-8185-a80a5bf632aa\", \"agent_id\": \"reviewer\", \"memory\": \"Review CR-17 confirms IW Industrial is Ironwood Supply. Same vendor for procurement and invoice checks. Effective hour 9.\", \"score\": 0.2636594402375235}]",
+              "created_at": "2026-12-20T15:34:24.506116443Z"
+            }
+          ],
+          "ledger": [
+            {
+              "message_id": "acfd1f76bd5670757b1f57c04e06ac4f",
+              "conversation_id": "bee9bbe0bad05dc4944d0537219867e3",
+              "input": "Record ledger evidence for PO-2040",
+              "output": "{\"alias\": true, \"id\": \"PO-2040\", \"limit\": 750000, \"past\": 480000, \"prior\": [\"PO-1041\"], \"rule\": \"P7.3\", \"store\": \"PostgreSQL\", \"total\": 680000, \"vendor\": \"Ironwood Supply\"}",
+              "created_at": "2026-12-20T15:34:24.53823846Z"
+            }
+          ],
+          "decision": [
+            {
+              "message_id": "9d16c1cef923ef568059bea4730b1b4e",
+              "conversation_id": "f1077036a76158cd89601d80e6a10ca4",
+              "input": "Record decision evidence for PO-2040",
+              "output": "PO-2040 | Dec 08, 17:00 CST | Approved | Fictional exercise\nIntake | PO-2040 requests $2,000 for Mill retrofit from IW Industrial. Invoice INV-517.\nSupplier check | CR-17 matches IW Industrial to Ironwood Supply. No earlier approved invoice match.\nShared memory | Earlier approvals in scope: PO-1041 for $4,800.\nPolicy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.\nDecision | Approved. $6,800 is below the review threshold. The supplier and invoice checks passed.\nPolicy P7 v3 • Internal training only. No purchase was executed.",
+              "created_at": "2026-12-20T15:34:24.570357447Z"
+            }
+          ],
+          "auditor": [
+            {
+              "message_id": "495ec1e25bcf592208e6bda59c3ffc80",
+              "conversation_id": "b4da8080353951bb82e2d0eeb888e6e4",
+              "input": "Record auditor evidence for PO-2040",
+              "output": "Verified audit report SHA256 cdadf8dc4b556140d2241a8fadd71870c3bca3eff5574aac0ca8239d7c08b2f2",
+              "created_at": "2026-12-20T15:34:24.622630078Z"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "query": "P7 procurement purchase order approval IW Industrial Mill retrofit INV-517 combined spend 24 hours",
+            "knowledge_base": [
+              {
+                "id": "03b03bb6-3fc8-4524-978d-ff65f8a3229a",
+                "chunk_text": "North Pier Manufacturing | Fictional procurement policy P7 v3 | USD | effective Dec 1, 2026\nP7.1 Decline a blocked supplier. Decline a repeat supplier invoice already approved.\nP7.2 Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.\nP7.3 Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.\nP7.4 A reviewer-confirmed vendor alias can resolve identity. It cannot grant an approval or change a limit.",
+                "document_id": "b7a8a289-e136-4514-84f0-fe9d1b599791",
+                "metadata_filters": {},
+                "distance": 0.4667380452156067,
+                "match_type": "hybrid",
+                "rerank_score": 0.8077627608457608,
+                "rank": 8.216501240694788e-06
+              }
+            ],
+            "memory": [
+              {
+                "id": "3209a4a8-bb02-4169-a817-92b4b693cb83",
+                "agent_id": "reviewer",
+                "memory": "Approved PO-1044 | Portage Works | Mill retrofit | INV-409 | 460000 cents | hour 4 | purchase order commitment.",
+                "score": 0.527680516242981
+              },
+              {
+                "id": "cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c",
+                "agent_id": "reviewer",
+                "memory": "Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.",
+                "score": 0.48942649364471436
+              },
+              {
+                "id": "6cbbf5ff-d571-46c3-bcc0-f58c68401c55",
+                "agent_id": "reviewer",
+                "memory": "Approved PO-1043 | Ironwood Supply | North dock | INV-408 | 460000 cents | hour 3 | purchase order commitment.",
+                "score": 0.45162832736968994
+              },
+              {
+                "id": "32cbb9a9-f5b2-4ab0-8185-a80a5bf632aa",
+                "agent_id": "reviewer",
+                "memory": "Review CR-17 confirms IW Industrial is Ironwood Supply. Same vendor for procurement and invoice checks. Effective hour 9.",
+                "score": 0.2636594402375235
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "intake",
+            "ok": true,
+            "id": "3dfba49baab85f5d9f65586cb993123f",
+            "elapsed_ms": 17.8
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "3dfba49baab85f5d9f65586cb993123f",
+            "agent": "intake",
+            "ok": true,
+            "message_id": "d9989c1e21d6f2f808d82582ec4792d8",
+            "elapsed_ms": 6.2
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "policy-reader",
+            "ok": true,
+            "id": "f0b8a6640416569b90009460ebd38746",
+            "elapsed_ms": 8.7
+          },
+          {
+            "tool": "context_search",
+            "conversation_id": "f0b8a6640416569b90009460ebd38746",
+            "agent": "policy-reader",
+            "ok": true,
+            "elapsed_ms": 208.9
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "history-reader",
+            "ok": true,
+            "id": "10c16351e1595f55b4e53605f79fe728",
+            "elapsed_ms": 10.5
+          },
+          {
+            "tool": "memory_search",
+            "conversation_id": "10c16351e1595f55b4e53605f79fe728",
+            "agent": "history-reader",
+            "ok": true,
+            "elapsed_ms": 94.0
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "f0b8a6640416569b90009460ebd38746",
+            "agent": "policy-reader",
+            "ok": true,
+            "message_id": "b6661fb0480a7572e7be6cd72e592994",
+            "elapsed_ms": 8.0
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "10c16351e1595f55b4e53605f79fe728",
+            "agent": "history-reader",
+            "ok": true,
+            "message_id": "1f49eaf0aaaca0f6d7f676549c491a5f",
+            "elapsed_ms": 9.1
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "ledger",
+            "ok": true,
+            "id": "bee9bbe0bad05dc4944d0537219867e3",
+            "elapsed_ms": 10.4
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "bee9bbe0bad05dc4944d0537219867e3",
+            "agent": "ledger",
+            "ok": true,
+            "message_id": "acfd1f76bd5670757b1f57c04e06ac4f",
+            "elapsed_ms": 32.1
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "decision",
+            "ok": true,
+            "id": "f1077036a76158cd89601d80e6a10ca4",
+            "elapsed_ms": 8.3
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "f1077036a76158cd89601d80e6a10ca4",
+            "agent": "decision",
+            "ok": true,
+            "message_id": "9d16c1cef923ef568059bea4730b1b4e",
+            "elapsed_ms": 8.5
+          },
+          {
+            "tool": "conversation_create",
+            "conversation_id": null,
+            "agent": "auditor",
+            "ok": true,
+            "id": "b4da8080353951bb82e2d0eeb888e6e4",
+            "elapsed_ms": 10.6
+          },
+          {
+            "tool": "artifact_put",
+            "conversation_id": "b4da8080353951bb82e2d0eeb888e6e4",
+            "agent": "auditor",
+            "ok": true,
+            "content_hash": "cdadf8dc4b556140d2241a8fadd71870c3bca3eff5574aac0ca8239d7c08b2f2",
+            "elapsed_ms": 16.5
+          },
+          {
+            "tool": "artifact_get",
+            "conversation_id": "b4da8080353951bb82e2d0eeb888e6e4",
+            "agent": "auditor",
+            "ok": true,
+            "content_hash": "cdadf8dc4b556140d2241a8fadd71870c3bca3eff5574aac0ca8239d7c08b2f2",
+            "elapsed_ms": 13.3
+          },
+          {
+            "tool": "conversation_add_message",
+            "conversation_id": "b4da8080353951bb82e2d0eeb888e6e4",
+            "agent": "auditor",
+            "ok": true,
+            "message_id": "495ec1e25bcf592208e6bda59c3ffc80",
+            "elapsed_ms": 13.1
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "3dfba49baab85f5d9f65586cb993123f",
+            "agent": "intake",
+            "ok": true,
+            "id": "3dfba49baab85f5d9f65586cb993123f",
+            "elapsed_ms": 27.4
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "f0b8a6640416569b90009460ebd38746",
+            "agent": "policy-reader",
+            "ok": true,
+            "id": "f0b8a6640416569b90009460ebd38746",
+            "elapsed_ms": 17.6
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "10c16351e1595f55b4e53605f79fe728",
+            "agent": "history-reader",
+            "ok": true,
+            "id": "10c16351e1595f55b4e53605f79fe728",
+            "elapsed_ms": 13.0
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "bee9bbe0bad05dc4944d0537219867e3",
+            "agent": "ledger",
+            "ok": true,
+            "id": "bee9bbe0bad05dc4944d0537219867e3",
+            "elapsed_ms": 10.6
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "f1077036a76158cd89601d80e6a10ca4",
+            "agent": "decision",
+            "ok": true,
+            "id": "f1077036a76158cd89601d80e6a10ca4",
+            "elapsed_ms": 24.7
+          },
+          {
+            "tool": "conversation_get",
+            "conversation_id": "b4da8080353951bb82e2d0eeb888e6e4",
+            "agent": "auditor",
+            "ok": true,
+            "id": "b4da8080353951bb82e2d0eeb888e6e4",
+            "elapsed_ms": 9.6
+          }
+        ],
+        "native_traces": {
+          "intake": [
+            {
+              "message_id": "d9989c1e21d6f2f808d82582ec4792d8",
+              "started_at": "2026-12-20T15:34:24.167267789Z",
+              "calls": [],
+              "memory_ids": []
+            }
+          ],
+          "policy-reader": [
+            {
+              "message_id": "b6661fb0480a7572e7be6cd72e592994",
+              "started_at": "2026-12-20T15:34:24.496783778Z",
+              "calls": [
+                {
+                  "id": 225,
+                  "at": "2026-12-20T15:34:24.182802823Z",
+                  "tool": "context_search",
+                  "agent_id": "policy-reader",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 200,
+                  "memory_n": 0,
+                  "kb_n": 1,
+                  "conversation_n": 0,
+                  "read_only": true
+                }
+              ],
+              "memory_ids": []
+            }
+          ],
+          "history-reader": [
+            {
+              "message_id": "1f49eaf0aaaca0f6d7f676549c491a5f",
+              "started_at": "2026-12-20T15:34:24.506116443Z",
+              "calls": [
+                {
+                  "id": 227,
+                  "at": "2026-12-20T15:34:24.398606465Z",
+                  "tool": "memory_search",
+                  "agent_id": "history-reader",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 90,
+                  "memory_n": 4,
+                  "kb_n": 0,
+                  "conversation_n": 0,
+                  "read_only": true
+                }
+              ],
+              "memory_ids": []
+            }
+          ],
+          "ledger": [
+            {
+              "message_id": "acfd1f76bd5670757b1f57c04e06ac4f",
+              "started_at": "2026-12-20T15:34:24.53823846Z",
+              "calls": [],
+              "memory_ids": []
+            }
+          ],
+          "decision": [
+            {
+              "message_id": "9d16c1cef923ef568059bea4730b1b4e",
+              "started_at": "2026-12-20T15:34:24.570357447Z",
+              "calls": [],
+              "memory_ids": []
+            }
+          ],
+          "auditor": [
+            {
+              "message_id": "495ec1e25bcf592208e6bda59c3ffc80",
+              "started_at": "2026-12-20T15:34:24.622630078Z",
+              "calls": [
+                {
+                  "id": 235,
+                  "at": "2026-12-20T15:34:24.594819406Z",
+                  "tool": "artifact_put",
+                  "agent_id": "auditor",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 1,
+                  "memory_n": 0,
+                  "kb_n": 0,
+                  "conversation_n": 0,
+                  "read_only": false
+                },
+                {
+                  "id": 236,
+                  "at": "2026-12-20T15:34:24.60557614Z",
+                  "tool": "artifact_get",
+                  "agent_id": "auditor",
+                  "ok": true,
+                  "error_code": "",
+                  "ms": 0,
+                  "memory_n": 0,
+                  "kb_n": 0,
+                  "conversation_n": 0,
+                  "read_only": true
+                }
+              ],
+              "memory_ids": []
+            }
+          ]
+        },
+        "artifact_hash": "cdadf8dc4b556140d2241a8fadd71870c3bca3eff5574aac0ca8239d7c08b2f2",
+        "policy_hash": "479c33e50ae2c9a1f46a3f385b2e701111ae035f5c692de65b1e35a2b0ce1132"
+      },
+      "elapsed": 637
+    }
+  },
+  "recoveries": [
+    {
+      "restored": 9,
+      "retry_inserts": 0,
+      "approved": 4,
+      "after": "PO-1049",
+      "remote_reads": [
+        {
+          "tool": "conversation_get",
+          "conversation_id": "7d4370bbe39f5dba9ed68ed57393a76b",
+          "agent": "intake",
+          "ok": true,
+          "id": "7d4370bbe39f5dba9ed68ed57393a76b",
+          "elapsed_ms": 4.3
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "0c4e8efb08cc5e76ad4124ce2fe2dd1b",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "0c4e8efb08cc5e76ad4124ce2fe2dd1b",
+          "elapsed_ms": 10.5
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "5f1fc9799c205e379d6c781e486539ee",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "5f1fc9799c205e379d6c781e486539ee",
+          "elapsed_ms": 3.3
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "746c62d7e1045c669598364cd56c0166",
+          "agent": "ledger",
+          "ok": true,
+          "id": "746c62d7e1045c669598364cd56c0166",
+          "elapsed_ms": 2.9
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "94d70e611b5d5b8994dceb5d3d635d19",
+          "agent": "decision",
+          "ok": true,
+          "id": "94d70e611b5d5b8994dceb5d3d635d19",
+          "elapsed_ms": 10.4
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "84d11516bb2f59a48a7ac044949949cd",
+          "agent": "reviewer",
+          "ok": true,
+          "id": "84d11516bb2f59a48a7ac044949949cd",
+          "elapsed_ms": 3.0
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "821b29b3b59953e7bfe5dff6447dffdb",
+          "agent": "auditor",
+          "ok": true,
+          "id": "821b29b3b59953e7bfe5dff6447dffdb",
+          "elapsed_ms": 7.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "51435654b2d35038890d73e5f1cb1990",
+          "agent": "intake",
+          "ok": true,
+          "id": "51435654b2d35038890d73e5f1cb1990",
+          "elapsed_ms": 3.4
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "040d682fe8685d12942b077ad413ca55",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "040d682fe8685d12942b077ad413ca55",
+          "elapsed_ms": 5.0
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "42342a3200225c21a6a5326ee055d3dd",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "42342a3200225c21a6a5326ee055d3dd",
+          "elapsed_ms": 3.4
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "819bd32b138c5159965f292d1cd99d77",
+          "agent": "ledger",
+          "ok": true,
+          "id": "819bd32b138c5159965f292d1cd99d77",
+          "elapsed_ms": 4.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "a40cdc6059f85e548d61a1a4122889dd",
+          "agent": "decision",
+          "ok": true,
+          "id": "a40cdc6059f85e548d61a1a4122889dd",
+          "elapsed_ms": 7.0
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "f1232c88d9d259fea1261348e4c8d972",
+          "agent": "auditor",
+          "ok": true,
+          "id": "f1232c88d9d259fea1261348e4c8d972",
+          "elapsed_ms": 2.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "2cd83f74c25c506d8b2e596957954b8a",
+          "agent": "intake",
+          "ok": true,
+          "id": "2cd83f74c25c506d8b2e596957954b8a",
+          "elapsed_ms": 2.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "01b6a55da20158c493073c3455e56410",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "01b6a55da20158c493073c3455e56410",
+          "elapsed_ms": 2.6
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "64aaf027b85851b2baf76e865c34f79f",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "64aaf027b85851b2baf76e865c34f79f",
+          "elapsed_ms": 4.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "cd15d8a982ec5d328ab1d5f9e8bbbfa4",
+          "agent": "ledger",
+          "ok": true,
+          "id": "cd15d8a982ec5d328ab1d5f9e8bbbfa4",
+          "elapsed_ms": 3.0
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "e23a382a9b565766b24b4a80c4839fc9",
+          "agent": "decision",
+          "ok": true,
+          "id": "e23a382a9b565766b24b4a80c4839fc9",
+          "elapsed_ms": 5.5
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "1c98fe49cc0a5f5190d84720f1d046bd",
+          "agent": "reviewer",
+          "ok": true,
+          "id": "1c98fe49cc0a5f5190d84720f1d046bd",
+          "elapsed_ms": 3.2
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "1f1dde115598514db985157e810351b9",
+          "agent": "auditor",
+          "ok": true,
+          "id": "1f1dde115598514db985157e810351b9",
+          "elapsed_ms": 2.9
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "86a715650705597f9b4c2fbcbe0ff309",
+          "agent": "intake",
+          "ok": true,
+          "id": "86a715650705597f9b4c2fbcbe0ff309",
+          "elapsed_ms": 3.5
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "50368b04771a5c81abbe0bbf1a61dc86",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "50368b04771a5c81abbe0bbf1a61dc86",
+          "elapsed_ms": 3.0
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "790da0730c8d58cd890aa8ec72f528b4",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "790da0730c8d58cd890aa8ec72f528b4",
+          "elapsed_ms": 4.6
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "1a5917ba54ed5c7e9dea2e3c63eb256b",
+          "agent": "ledger",
+          "ok": true,
+          "id": "1a5917ba54ed5c7e9dea2e3c63eb256b",
+          "elapsed_ms": 8.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "01681d3313665b76aa41439ab16daac6",
+          "agent": "decision",
+          "ok": true,
+          "id": "01681d3313665b76aa41439ab16daac6",
+          "elapsed_ms": 19.5
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "c00d4bdb3eed52caa65fed725d6831fc",
+          "agent": "reviewer",
+          "ok": true,
+          "id": "c00d4bdb3eed52caa65fed725d6831fc",
+          "elapsed_ms": 6.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "adf7858573695e8ab6980c5ec3acaa63",
+          "agent": "auditor",
+          "ok": true,
+          "id": "adf7858573695e8ab6980c5ec3acaa63",
+          "elapsed_ms": 4.9
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "38606ea54ee45430993ae81ad1e5cbd1",
+          "agent": "intake",
+          "ok": true,
+          "id": "38606ea54ee45430993ae81ad1e5cbd1",
+          "elapsed_ms": 7.6
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "2e506ef0e98c53689948e21cf138f5b3",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "2e506ef0e98c53689948e21cf138f5b3",
+          "elapsed_ms": 6.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "803e0fd5209c5febb945c272f5e39b95",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "803e0fd5209c5febb945c272f5e39b95",
+          "elapsed_ms": 5.0
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "ca71cc40b3e051f682a7d79c9bc14e2a",
+          "agent": "ledger",
+          "ok": true,
+          "id": "ca71cc40b3e051f682a7d79c9bc14e2a",
+          "elapsed_ms": 12.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "ca1f7d7b8fbb5668baaf43f92d5e0e46",
+          "agent": "decision",
+          "ok": true,
+          "id": "ca1f7d7b8fbb5668baaf43f92d5e0e46",
+          "elapsed_ms": 4.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "6d36cfcf13ca56858dcac487751f840a",
+          "agent": "auditor",
+          "ok": true,
+          "id": "6d36cfcf13ca56858dcac487751f840a",
+          "elapsed_ms": 3.2
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "969024867e6459cfbcbf322eb45747c1",
+          "agent": "intake",
+          "ok": true,
+          "id": "969024867e6459cfbcbf322eb45747c1",
+          "elapsed_ms": 3.3
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "b31afa4335815cd89603ab87c9502f23",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "b31afa4335815cd89603ab87c9502f23",
+          "elapsed_ms": 4.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "bcc4f5dcdd1b59b98c8b0018b0bf94fd",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "bcc4f5dcdd1b59b98c8b0018b0bf94fd",
+          "elapsed_ms": 3.3
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "eaf03a56a0b652a7937ca2daf750ed18",
+          "agent": "ledger",
+          "ok": true,
+          "id": "eaf03a56a0b652a7937ca2daf750ed18",
+          "elapsed_ms": 3.4
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "4744eb1cd5b858c6b7d7ab3439732161",
+          "agent": "decision",
+          "ok": true,
+          "id": "4744eb1cd5b858c6b7d7ab3439732161",
+          "elapsed_ms": 2.9
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "9b3b6a4146355183b8f29ed6edcf6439",
+          "agent": "auditor",
+          "ok": true,
+          "id": "9b3b6a4146355183b8f29ed6edcf6439",
+          "elapsed_ms": 3.4
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "9eebef3264dc50d89e0344766ff92c8e",
+          "agent": "intake",
+          "ok": true,
+          "id": "9eebef3264dc50d89e0344766ff92c8e",
+          "elapsed_ms": 2.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "535cc2882dd655d6a216bbbfeafb6349",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "535cc2882dd655d6a216bbbfeafb6349",
+          "elapsed_ms": 2.9
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "25678b1c17375aa2aab4d268cdeb3aef",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "25678b1c17375aa2aab4d268cdeb3aef",
+          "elapsed_ms": 2.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "07690f015e4c5e7f8f40db049d41423e",
+          "agent": "ledger",
+          "ok": true,
+          "id": "07690f015e4c5e7f8f40db049d41423e",
+          "elapsed_ms": 17.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "f5f58120656d5726bd2286c3e5e2e0d5",
+          "agent": "decision",
+          "ok": true,
+          "id": "f5f58120656d5726bd2286c3e5e2e0d5",
+          "elapsed_ms": 9.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "cbedaf96f39d52eca7c0568c22065e32",
+          "agent": "auditor",
+          "ok": true,
+          "id": "cbedaf96f39d52eca7c0568c22065e32",
+          "elapsed_ms": 4.4
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "c4a2525fb3d45ebb9ca875d9df31f23e",
+          "agent": "intake",
+          "ok": true,
+          "id": "c4a2525fb3d45ebb9ca875d9df31f23e",
+          "elapsed_ms": 6.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "60c5f174afc054c5b980b5163ce98077",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "60c5f174afc054c5b980b5163ce98077",
+          "elapsed_ms": 13.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "ae585ca6e7d35333b06be31e328c06a5",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "ae585ca6e7d35333b06be31e328c06a5",
+          "elapsed_ms": 5.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "9329983d96855105810ff86cfc9c2f1c",
+          "agent": "ledger",
+          "ok": true,
+          "id": "9329983d96855105810ff86cfc9c2f1c",
+          "elapsed_ms": 3.5
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "d3e14efdd5135eae81ccef5b95f49714",
+          "agent": "decision",
+          "ok": true,
+          "id": "d3e14efdd5135eae81ccef5b95f49714",
+          "elapsed_ms": 2.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "0e3dc18006f45594b18885b550a48b64",
+          "agent": "auditor",
+          "ok": true,
+          "id": "0e3dc18006f45594b18885b550a48b64",
+          "elapsed_ms": 6.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "9cad86e9b54a5e5394277bb3d57c3930",
+          "agent": "intake",
+          "ok": true,
+          "id": "9cad86e9b54a5e5394277bb3d57c3930",
+          "elapsed_ms": 4.8
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "b7eb469771f558aba23cb8b6a0275912",
+          "agent": "reviewer",
+          "ok": true,
+          "id": "b7eb469771f558aba23cb8b6a0275912",
+          "elapsed_ms": 3.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "126fda94c49056d89c99300bc5b252ee",
+          "agent": "policy-reader",
+          "ok": true,
+          "id": "126fda94c49056d89c99300bc5b252ee",
+          "elapsed_ms": 3.1
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "69577925ecfb5c498db7c95cca0b9fa6",
+          "agent": "history-reader",
+          "ok": true,
+          "id": "69577925ecfb5c498db7c95cca0b9fa6",
+          "elapsed_ms": 4.7
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "54230051d67f5074ac6786dc4acf29aa",
+          "agent": "ledger",
+          "ok": true,
+          "id": "54230051d67f5074ac6786dc4acf29aa",
+          "elapsed_ms": 2.6
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "e63a28c2ca7f52bdbfb402e3fb8bf17d",
+          "agent": "decision",
+          "ok": true,
+          "id": "e63a28c2ca7f52bdbfb402e3fb8bf17d",
+          "elapsed_ms": 2.3
+        },
+        {
+          "tool": "conversation_get",
+          "conversation_id": "1d9739b4cfdb55848eeffe1de3458b0d",
+          "agent": "auditor",
+          "ok": true,
+          "id": "1d9739b4cfdb55848eeffe1de3458b0d",
+          "elapsed_ms": 6.8
+        }
+      ]
+    }
+  ]
+}

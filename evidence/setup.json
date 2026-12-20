@@ -1,0 +1,41 @@
+[
+  {
+    "tool": "conversation_create",
+    "conversation_id": null,
+    "agent": "policy-editor",
+    "ok": true,
+    "id": "f548aebf98db56fda506d73d5d4f75c8",
+    "elapsed_ms": 9.7
+  },
+  {
+    "tool": "knowledgebase_upload_document",
+    "conversation_id": "f548aebf98db56fda506d73d5d4f75c8",
+    "agent": null,
+    "ok": true,
+    "elapsed_ms": 5.9
+  },
+  {
+    "tool": "knowledgebase_document_status",
+    "conversation_id": "f548aebf98db56fda506d73d5d4f75c8",
+    "agent": null,
+    "ok": true,
+    "state": "indexing",
+    "elapsed_ms": 7.2
+  },
+  {
+    "tool": "knowledgebase_document_status",
+    "conversation_id": "f548aebf98db56fda506d73d5d4f75c8",
+    "agent": null,
+    "ok": true,
+    "state": "completed",
+    "elapsed_ms": 16.2
+  },
+  {
+    "tool": "conversation_add_message",
+    "conversation_id": "f548aebf98db56fda506d73d5d4f75c8",
+    "agent": "policy-editor",
+    "ok": true,
+    "message_id": "043819ea325502a6f5810de9a0f5d4f1",
+    "elapsed_ms": 9.6
+  }
+]

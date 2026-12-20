@@ -1,0 +1,318 @@
+VR OrderFlow Decision Desk    /    Purchasing audit
+Recorded Meko MCP + PostgreSQL
+Fictional orders in USD. No purchase was executed.
+Cases use December 2026 Central Standard Time. Server event times are UTC.
+Policy snapshot
+North Pier Manufacturing | Fictional procurement policy P7 v3 | USD | effective Dec 1, 2026
+P7.1 Decline a blocked supplier. Decline a repeat supplier invoice already approved.
+P7.2 Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.
+P7.3 Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+P7.4 A reviewer-confirmed vendor alias can resolve identity. It cannot grant an approval or change a limit.
+
+Required facts recovered    8/8
+Policy retrievals    14/14
+Per-decision MCP calls    334   Errors    0
+Unsigned receipts. Timings exclude policy setup and ledger commits.
+
+--------------------------------------------------------------------------
+PO-1041 | Dec 08, 08:00 CST | Approved | Fictional exercise
+Intake | PO-1041 requests $4,800 for Mill retrofit from Ironwood Supply. Invoice INV-401.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $4,800 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    94d70e611b5d5b8994dceb5d3d635d19
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    603960da4bfa3948207ed47c81f8ad1fce2a2510e2b1f86e259c6fb296033ce1
+Elapsed    1159 ms    /    26 MCP calls
+  intake           7d4370bbe39f5dba9ed68ed57393a76b
+  policy-reader    0c4e8efb08cc5e76ad4124ce2fe2dd1b    context_search
+  history-reader   5f1fc9799c205e379d6c781e486539ee    memory_search
+  ledger           746c62d7e1045c669598364cd56c0166
+  decision         94d70e611b5d5b8994dceb5d3d635d19
+  reviewer         84d11516bb2f59a48a7ac044949949cd    memory_add
+  auditor          821b29b3b59953e7bfe5dff6447dffdb    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1042 | Dec 08, 10:00 CST | Review | Fictional exercise
+Intake | PO-1042 requests $4,600 for Mill retrofit from Ironwood Supply. Invoice INV-407.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | Earlier approvals in scope: PO-1041 for $4,800.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Review. $9,400 reaches the $7,500 review threshold. A purchase manager must decide.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    a40cdc6059f85e548d61a1a4122889dd
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    07ce4c2f64e8642a00093d130c343124917b70eea11f450afcd906f093e051b9
+Elapsed    1027 ms    /    22 MCP calls
+  intake           51435654b2d35038890d73e5f1cb1990
+  policy-reader    040d682fe8685d12942b077ad413ca55    context_search
+  history-reader   42342a3200225c21a6a5326ee055d3dd    memory_search
+  ledger           819bd32b138c5159965f292d1cd99d77
+  decision         a40cdc6059f85e548d61a1a4122889dd
+  auditor          f1232c88d9d259fea1261348e4c8d972    artifact_put, artifact_get
+  Matched memory    cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c    Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.
+
+--------------------------------------------------------------------------
+PO-1043 | Dec 08, 11:00 CST | Approved | Fictional exercise
+Intake | PO-1043 requests $4,600 for North dock from Ironwood Supply. Invoice INV-408.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $4,600 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    e23a382a9b565766b24b4a80c4839fc9
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    90e33ea8f231b811b9482707c2674151d906f053ebedb3933b261d1ae51815ff
+Elapsed    1159 ms    /    26 MCP calls
+  intake           2cd83f74c25c506d8b2e596957954b8a
+  policy-reader    01b6a55da20158c493073c3455e56410    context_search
+  history-reader   64aaf027b85851b2baf76e865c34f79f    memory_search
+  ledger           cd15d8a982ec5d328ab1d5f9e8bbbfa4
+  decision         e23a382a9b565766b24b4a80c4839fc9
+  reviewer         1c98fe49cc0a5f5190d84720f1d046bd    memory_add
+  auditor          1f1dde115598514db985157e810351b9    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1044 | Dec 08, 12:00 CST | Approved | Fictional exercise
+Intake | PO-1044 requests $4,600 for Mill retrofit from Portage Works. Invoice INV-409.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $4,600 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    01681d3313665b76aa41439ab16daac6
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    417ce6d7ec2d6fc820cd857d646dc9a6c50e96c929d969c013b1d538e4899f7c
+Elapsed    1294 ms    /    26 MCP calls
+  intake           86a715650705597f9b4c2fbcbe0ff309
+  policy-reader    50368b04771a5c81abbe0bbf1a61dc86    context_search
+  history-reader   790da0730c8d58cd890aa8ec72f528b4    memory_search
+  ledger           1a5917ba54ed5c7e9dea2e3c63eb256b
+  decision         01681d3313665b76aa41439ab16daac6
+  reviewer         c00d4bdb3eed52caa65fed725d6831fc    memory_add
+  auditor          adf7858573695e8ab6980c5ec3acaa63    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1045 | Dec 08, 13:00 CST | Rejected | Fictional exercise
+Intake | PO-1045 requests $4,800 for Mill retrofit from Ironwood Supply. Invoice INV-401.
+Supplier check | Verified supplier. Matched PO-1041 on invoice.
+Shared memory | Earlier approvals in scope: PO-1041 for $4,800.
+Policy check | P7.1 · Decline a blocked supplier. Decline a repeat supplier invoice already approved.
+Decision | Rejected. INV-401 already appeared on approved PO-1041. Reconcile that invoice first.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    ca1f7d7b8fbb5668baaf43f92d5e0e46
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    e44e83f546ae1618af080eabe65c2c93f9209256e34c8b791d09927530149622
+Elapsed    639 ms    /    22 MCP calls
+  intake           38606ea54ee45430993ae81ad1e5cbd1
+  policy-reader    2e506ef0e98c53689948e21cf138f5b3    context_search
+  history-reader   803e0fd5209c5febb945c272f5e39b95    memory_search
+  ledger           ca71cc40b3e051f682a7d79c9bc14e2a
+  decision         ca1f7d7b8fbb5668baaf43f92d5e0e46
+  auditor          6d36cfcf13ca56858dcac487751f840a    artifact_put, artifact_get
+  Matched memory    cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c    Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.
+
+--------------------------------------------------------------------------
+PO-1046 | Dec 08, 14:00 CST | Rejected | Fictional exercise
+Intake | PO-1046 requests $950 for Shop floor from Wren Tools. Invoice INV-411.
+Supplier check | Supplier blocked. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.1 · Decline a blocked supplier. Decline a repeat supplier invoice already approved.
+Decision | Rejected. Wren Tools is on the fictional supplier block list. Refer this request to procurement.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    4744eb1cd5b858c6b7d7ab3439732161
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    760a467ef1f10dc12c1352a87befa417a95056b684a68770f0848433c645f30e
+Elapsed    1106 ms    /    22 MCP calls
+  intake           969024867e6459cfbcbf322eb45747c1
+  policy-reader    b31afa4335815cd89603ab87c9502f23    context_search
+  history-reader   bcc4f5dcdd1b59b98c8b0018b0bf94fd    memory_search
+  ledger           eaf03a56a0b652a7937ca2daf750ed18
+  decision         4744eb1cd5b858c6b7d7ab3439732161
+  auditor          9b3b6a4146355183b8f29ed6edcf6439    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1047 | Dec 08, 15:00 CST | Review | Fictional exercise
+Intake | PO-1047 requests $1,250 for an unspecified project from Portage Works. Invoice INV-412.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.2 · Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.
+Decision | Review. Confirm the supplier, project, positive amount and invoice before approval.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    f5f58120656d5726bd2286c3e5e2e0d5
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    207902d36302661f82f1a184ba29b98659309c5c7eb95856ac9e0bc02abeef5d
+Elapsed    1255 ms    /    22 MCP calls
+  intake           9eebef3264dc50d89e0344766ff92c8e
+  policy-reader    535cc2882dd655d6a216bbbfeafb6349    context_search
+  history-reader   25678b1c17375aa2aab4d268cdeb3aef    memory_search
+  ledger           07690f015e4c5e7f8f40db049d41423e
+  decision         f5f58120656d5726bd2286c3e5e2e0d5
+  auditor          cbedaf96f39d52eca7c0568c22065e32    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1048 | Dec 08, 16:00 CST | Review | Fictional exercise
+Intake | PO-1048 requests $7,500 for Shop floor from Harbor Pump. Invoice INV-413.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Review. $7,500 reaches the $7,500 review threshold. A purchase manager must decide.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    d3e14efdd5135eae81ccef5b95f49714
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    070343874dcffe5ec262dfdcd4ace2e4c4715a08a2e30dc4750435b91a67239a
+Elapsed    1180 ms    /    22 MCP calls
+  intake           c4a2525fb3d45ebb9ca875d9df31f23e
+  policy-reader    60c5f174afc054c5b980b5163ce98077    context_search
+  history-reader   ae585ca6e7d35333b06be31e328c06a5    memory_search
+  ledger           9329983d96855105810ff86cfc9c2f1c
+  decision         d3e14efdd5135eae81ccef5b95f49714
+  auditor          0e3dc18006f45594b18885b550a48b64    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1049 | Dec 08, 17:00 CST | Approved | Fictional exercise
+Intake | PO-1049 requests $7,499.99 for Shop floor from Harbor Pump. Invoice INV-414.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $7,499.99 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    e63a28c2ca7f52bdbfb402e3fb8bf17d
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    db6dff424138461c009a3f66a5bf9efee19b08aef9e2fb1624de7c2697842f01
+Elapsed    3819 ms    /    28 MCP calls
+  intake           9cad86e9b54a5e5394277bb3d57c3930
+  reviewer         b7eb469771f558aba23cb8b6a0275912    memory_add, memory_add
+  policy-reader    126fda94c49056d89c99300bc5b252ee    context_search
+  history-reader   69577925ecfb5c498db7c95cca0b9fa6    memory_search
+  ledger           54230051d67f5074ac6786dc4acf29aa
+  decision         e63a28c2ca7f52bdbfb402e3fb8bf17d
+  auditor          1d9739b4cfdb55848eeffe1de3458b0d    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1050 | Dec 08, 18:00 CST | Review | Fictional exercise
+Intake | PO-1050 requests $3,200 for Mill retrofit from IW Industrial. Invoice INV-415.
+Supplier check | CR-17 matches IW Industrial to Ironwood Supply. No earlier approved invoice match.
+Shared memory | Earlier approvals in scope: PO-1041 for $4,800.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Review. $8,000 reaches the $7,500 review threshold. A purchase manager must decide.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    1531c72d8b795999b5bb06abc95144ba
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    57bd213105e7ff5d40bf1ed7da773320d2f3b3f3548a534c21c1c991114d0f12
+Elapsed    605 ms    /    22 MCP calls
+  intake           abb033ed2d4b51c08c1933f43f01fa0b
+  policy-reader    2473995026b45f4089043cd38c6102a9    context_search
+  history-reader   05ba988fa45c52b284c914a7ec2a28fd    memory_search
+  ledger           bf5694d43a53551dbf7f2adf35f9632e
+  decision         1531c72d8b795999b5bb06abc95144ba
+  auditor          13841e03f46f54f3b6127a5913874a34    artifact_put, artifact_get
+  Matched memory    cfa438e8-92f7-4e4b-be8d-f5fcdcfd1d2c    Approved PO-1041 | Ironwood Supply | Mill retrofit | INV-401 | 480000 cents | hour 0 | purchase order commitment.
+  Matched memory    32cbb9a9-f5b2-4ab0-8185-a80a5bf632aa    Review CR-17 confirms IW Industrial is Ironwood Supply. Same vendor for procurement and invoice checks. Effective hour 9.
+
+--------------------------------------------------------------------------
+PO-1051 | Dec 08, 19:00 CST | Review | Fictional exercise
+Intake | PO-1051 requests $0.01 for Shop floor from Harbor Pump. Invoice INV-416.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | Earlier approvals in scope: PO-1049 for $7,499.99.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Review. $7,500 reaches the $7,500 review threshold. A purchase manager must decide.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    b41b67f0da6557fb8bb760bbadaa6b25
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    f670f79355df29e5c577e6172332ba6044334814b35a8c4410426b4c0a7bd8b0
+Elapsed    1169 ms    /    22 MCP calls
+  intake           8bc3a28b92745c0f9290a8c120d1e3c2
+  policy-reader    306b3dbe5feb54e4bf08c0566dfd063b    context_search
+  history-reader   5a47423c0c8d5346944b43c0eb277358    memory_search
+  ledger           7385f4924b43572c9f03b07202a28228
+  decision         b41b67f0da6557fb8bb760bbadaa6b25
+  auditor          1aebfb7e124857398dc0dd272e10dfd6    artifact_put, artifact_get
+  Matched memory    3ed0b2e8-33f3-4b6d-86b3-20dfdafa56c6    Approved PO-1049 | Harbor Pump | Shop floor | INV-414 | 749999 cents | hour 9 | purchase order commitment.
+
+--------------------------------------------------------------------------
+PO-1052 | Dec 09, 08:00 CST | Approved | Fictional exercise
+Intake | PO-1052 requests $4,600 for Mill retrofit from Ironwood Supply. Invoice INV-417.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $4,600 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    b0361130d5975ba2a574cf7802cd434e
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    ae521317df58063322f8de4ca2960b5146c971af156909cf596469072b277326
+Elapsed    1358 ms    /    26 MCP calls
+  intake           984dbf461f285c4ca663b1547bfedd51
+  policy-reader    456a98bad06d5863b8a104944aa89526    context_search
+  history-reader   1658475277aa5f6687fdb0610d33221b    memory_search
+  ledger           fd6dc676bf3855a2ab8d2096f6fcd395
+  decision         b0361130d5975ba2a574cf7802cd434e
+  reviewer         7b5680f388b35eaeaea7accd2fcceafe    memory_add
+  auditor          02090fd3f61f55daab94d6059ebec2d3    artifact_put, artifact_get
+
+--------------------------------------------------------------------------
+PO-1053 | Dec 09, 09:00 CST | Approved | Fictional exercise
+Intake | PO-1053 requests $2,850 for Mill retrofit from Portage Works. Invoice INV-418.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | Earlier approvals in scope: PO-1044 for $4,600.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $7,450 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    dc285c606d4b528388ae3015e7b133a4
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    77d04dcb34027beb2c2afd31d25843638c6bb678bbfd7221b6851ddb36fbb26a
+Elapsed    587 ms    /    26 MCP calls
+  intake           86ab76e8a8a45d65bf60383d107fd292
+  policy-reader    6861aaaa5a365e81abca1b4bb9104af0    context_search
+  history-reader   f702c5cc91ec51f7acd60de2ab45717f    memory_search
+  ledger           7854907ebb3a5b0391397d756161c571
+  decision         dc285c606d4b528388ae3015e7b133a4
+  reviewer         b29e11010c215407890ea556f5bd3ed9    memory_add
+  auditor          481c1969c8e85a41a94d8da95776a8e9    artifact_put, artifact_get
+  Matched memory    3209a4a8-bb02-4169-a817-92b4b693cb83    Approved PO-1044 | Portage Works | Mill retrofit | INV-409 | 460000 cents | hour 4 | purchase order commitment.
+
+--------------------------------------------------------------------------
+PO-1054 | Dec 09, 10:00 CST | Review | Fictional exercise
+Intake | PO-1054 requests $3,300 for Mill retrofit from Portage Works. Invoice INV-419.
+Supplier check | Verified supplier. No earlier approved invoice match.
+Shared memory | Earlier approvals in scope: PO-1044, PO-1053 for $7,450.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Review. $10,750 reaches the $7,500 review threshold. A purchase manager must decide.
+Policy P7 v3 • Internal training only. No purchase was executed.
+Decision conversation    bea3475a33425342814ab36ec3a36a5b
+Policy document    b7a8a289-e136-4514-84f0-fe9d1b599791
+Artifact SHA-256    f4d4a4387fdfb7b22199ba2b5d24909ae9c1b659400e050e95d1e27e37f9a687
+Elapsed    655 ms    /    22 MCP calls
+  intake           c3ca205fbcbe5bbdbebf6e05c8a1d0ad
+  policy-reader    065b81b62af4530abb657d23f13a9cb1    context_search
+  history-reader   28ce5344417256f391bf945d114a4310    memory_search
+  ledger           4457b89809ef573b8223f3883a884e53
+  decision         bea3475a33425342814ab36ec3a36a5b
+  auditor          fdc6d81a67755c4187a61234c507e417    artifact_put, artifact_get
+  Matched memory    3209a4a8-bb02-4169-a817-92b4b693cb83    Approved PO-1044 | Portage Works | Mill retrofit | INV-409 | 460000 cents | hour 4 | purchase order commitment.
+  Matched memory    651a40a3-fe62-4835-ab07-deb9780da872    Approved PO-1053 | Portage Works | Mill retrofit | INV-418 | 285000 cents | hour 25 | purchase order commitment.
+
+Controlled identity check    /    PO-2040    /    reviewer simulated
+No ledger writes. Same input, same rule and same eight-case prefix.
+BEFORE
+PO-2040 | Dec 08, 17:00 CST | Review | Fictional exercise
+Intake | PO-2040 requests $2,000 for Mill retrofit from IW Industrial. Invoice INV-517.
+Supplier check | Supplier unverified. No earlier approved invoice match.
+Shared memory | No matching approvals in the preceding 24 hours.
+Policy check | P7.2 · Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.
+Decision | Review. Confirm the supplier, project, positive amount and invoice before approval.
+Policy P7 v3 • Internal training only. No purchase was executed.
+a4636b49fd8c4f236109e6231bfe660b0886e054d8b10dc9069779ab13866320
+AFTER
+PO-2040 | Dec 08, 17:00 CST | Approved | Fictional exercise
+Intake | PO-2040 requests $2,000 for Mill retrofit from IW Industrial. Invoice INV-517.
+Supplier check | CR-17 matches IW Industrial to Ironwood Supply. No earlier approved invoice match.
+Shared memory | Earlier approvals in scope: PO-1041 for $4,800.
+Policy check | P7.3 · Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+Decision | Approved. $6,800 is below the review threshold. The supplier and invoice checks passed.
+Policy P7 v3 • Internal training only. No purchase was executed.
+cdadf8dc4b556140d2241a8fadd71870c3bca3eff5574aac0ca8239d7c08b2f2
+
+Restart after PO-1049    9 rows rebuilt, 58 remote reads, 0 duplicate inserts.

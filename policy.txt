@@ -1,0 +1,5 @@
+North Pier Manufacturing | Fictional procurement policy P7 v3 | USD | effective Dec 1, 2026
+P7.1 Decline a blocked supplier. Decline a repeat supplier invoice already approved.
+P7.2 Hold missing project, invoice, amount, unverified vendor, conflict or incomplete history for review.
+P7.3 Combine this request with approvals for the same supplier and project in the preceding 24 hours (exclude exactly 24 hours). At 7500.00 USD or more, require a manager. Otherwise approve. Past reviews and rejections do not count.
+P7.4 A reviewer-confirmed vendor alias can resolve identity. It cannot grant an approval or change a limit.

@@ -1,0 +1,15 @@
+id,hour,vendor,project,invoice,cents
+PO-1041,0,Ironwood Supply,Mill retrofit,INV-401,480000
+PO-1042,2,Ironwood Supply,Mill retrofit,INV-407,460000
+PO-1043,3,Ironwood Supply,North dock,INV-408,460000
+PO-1044,4,Portage Works,Mill retrofit,INV-409,460000
+PO-1045,5,Ironwood Supply,Mill retrofit,INV-401,480000
+PO-1046,6,Wren Tools,Shop floor,INV-411,95000
+PO-1047,7,Portage Works,,INV-412,125000
+PO-1048,8,Harbor Pump,Shop floor,INV-413,750000
+PO-1049,9,Harbor Pump,Shop floor,INV-414,749999
+PO-1050,10,IW Industrial,Mill retrofit,INV-415,320000
+PO-1051,11,Harbor Pump,Shop floor,INV-416,1
+PO-1052,24,Ironwood Supply,Mill retrofit,INV-417,460000
+PO-1053,25,Portage Works,Mill retrofit,INV-418,285000
+PO-1054,26,Portage Works,Mill retrofit,INV-419,330000

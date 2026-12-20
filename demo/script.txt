@@ -1,0 +1,29 @@
+Would you approve a $4,600 purchase?
+Ironwood Supply is cleared. The invoice is new.
+Look at the request alone, and it seems safe.
+Here's what the next agent found in Meko.
+Two hours earlier, a different agent approved $4,800.
+Same supplier. Same mill retrofit.
+The PostgreSQL ledger confirms a combined total of $9,400.
+Rule P7.3 requires a manager at $7,500 within 24 hours.
+Both orders could be legitimate.
+This is a recorded Meko Local run.
+Follow the conversation ID to each tool call.
+Memory search finds the approval. Context search retrieves the policy.
+The auditor saves the report in Meko and reads it back, byte for byte.
+Now change the request to $2,000.
+The total drops to $6,800. It passes.
+The saved decision still says review.
+PO-1043 has the same supplier and amount.
+The North Dock order passes. The mill work stays separate.
+Now try PO-2040.
+The agent holds it for review. Who is IW Industrial?
+A simulated reviewer saves correction CR-17.
+It's another name for Ironwood Supply.
+A second agent retrieves that correction in a fresh session.
+Same ledger. $6,800 passes, with no new commitment.
+We interrupted the workflow after nine decisions.
+The desk rebuilt the ledger from saved receipts.
+The retry added zero duplicates.
+Export the audit report to trace each decision to its source.
+All the purchases are fictional. No money moves.

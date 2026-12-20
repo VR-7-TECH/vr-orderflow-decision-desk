@@ -1,0 +1,13 @@
+OrderFlow demo narration
+
+Original synthetic narration rendered locally with Piper TTS 1.9.2 using the US English en_US-ljspeech-high voice. The script uses fictional purchases. Audio was normalized and converted to 48 kHz mono. No voice model or training recording is included in the demo.
+
+Voice model and training notes by Bryce Beattie
+https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD
+
+The LJ Speech Dataset (public domain in the US)
+Recordings by Linda Johnson for LibriVox, alignment and annotations by Keith Ito.
+https://keithito.com/LJ-Speech-Dataset/
+
+Piper TTS
+https://pypi.org/project/piper-tts/1.9.2/

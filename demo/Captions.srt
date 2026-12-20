@@ -1,0 +1,132 @@
+1
+00:00:00,150 --> 00:00:03,371
+Would you approve a $4,600 purchase?
+
+2
+00:00:03,591 --> 00:00:06,969
+Ironwood Supply is cleared.
+The invoice is new.
+
+3
+00:00:06,969 --> 00:00:10,213
+Look at the request alone,
+and it seems safe.
+
+4
+00:00:10,323 --> 00:00:12,895
+Here's what the next agent found in Meko.
+
+5
+00:00:12,895 --> 00:00:17,600
+Two hours earlier, a different agent
+approved $4,800.
+
+6
+00:00:17,600 --> 00:00:20,507
+Same supplier. Same mill retrofit.
+
+7
+00:00:20,537 --> 00:00:25,441
+The PostgreSQL ledger confirms
+a combined total of $9,400.
+
+8
+00:00:25,648 --> 00:00:32,989
+Rule P7.3 requires a manager
+at $7,500 within 24 hours.
+
+9
+00:00:32,989 --> 00:00:35,316
+Both orders could be legitimate.
+
+10
+00:00:35,486 --> 00:00:37,729
+This is a recorded Meko Local run.
+
+11
+00:00:37,729 --> 00:00:41,157
+Follow the conversation ID
+to each tool call.
+
+12
+00:00:41,157 --> 00:00:45,768
+Memory search finds the approval.
+Context search retrieves the policy.
+
+13
+00:00:45,768 --> 00:00:50,870
+The auditor saves the report in Meko
+and reads it back, byte for byte.
+
+14
+00:00:51,090 --> 00:00:54,357
+Now change the request to $2,000.
+
+15
+00:00:54,447 --> 00:00:58,025
+The total drops to $6,800. It passes.
+
+16
+00:00:58,025 --> 00:01:00,724
+The saved decision still says review.
+
+17
+00:01:00,914 --> 00:01:04,597
+PO-1043 has the same supplier and amount.
+
+18
+00:01:04,597 --> 00:01:08,362
+The North Dock order passes.
+The mill work stays separate.
+
+19
+00:01:08,552 --> 00:01:10,633
+Now try PO-2040.
+
+20
+00:01:10,634 --> 00:01:14,838
+The agent holds it for review.
+Who is IW Industrial?
+
+21
+00:01:14,838 --> 00:01:18,905
+A simulated reviewer saves
+correction CR-17.
+
+22
+00:01:18,905 --> 00:01:21,415
+It's another name for Ironwood Supply.
+
+23
+00:01:21,415 --> 00:01:25,343
+A second agent retrieves that correction
+in a fresh session.
+
+24
+00:01:25,343 --> 00:01:30,327
+Same ledger. $6,800 passes,
+with no new commitment.
+
+25
+00:01:30,517 --> 00:01:34,282
+We interrupted the workflow
+after nine decisions.
+
+26
+00:01:34,282 --> 00:01:37,396
+The desk rebuilt the ledger
+from saved receipts.
+
+27
+00:01:37,396 --> 00:01:40,234
+The retry added zero duplicates.
+
+28
+00:01:40,324 --> 00:01:44,613
+Export the audit report to trace
+each decision to its source.
+
+29
+00:01:44,663 --> 00:01:47,811
+All the purchases are fictional.
+No money moves.

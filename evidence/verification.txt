@@ -1,0 +1,6 @@
+5 policy setup calls checked separately.
+All 11 MCP schema fingerprints present.
+Two independent probes and 1 recovery records checked.
+14 verified case decisions, 334 per-case MCP calls, 90 conversations, 91 messages, 7 reviewer writes.
+14 native trace sets with 63 linked server calls. Observed median 1159 ms per decision, excluding setup.
+All recorded routes matched the synthetic scenarios. This is an unsigned export.
